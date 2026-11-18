@@ -13,7 +13,7 @@ An interactive road map of the twelve apostles, Matthias and Paul, from the day 
 - **The map follows along.** Historical events elsewhere in the world, such as the fire of Rome (Tacitus) or the stoning of James the Lord's brother (Josephus), get their own marker.
 - **Every source outside the Bible is named and dated,** with how many years after the event it was written and how close the writer stood to the apostles.
 - **How did he die?** Each apostle has a case file: the verdict and its strength on a five-level scale, how, where and when he died, who sentenced him, every witness in date order, other accounts, his grave and relics, and historian Sean McDowell's rating.
-- **All the apostles on one map:** drag a year slider from AD 30 to 100, or press play, to watch the apostles spread out from Jerusalem, travel, and die one by one, until only John is left at Ephesus.
+- **All the apostles on one map:** drag a year slider from AD 30 to 100, or press play (slow, normal or fast), to watch the apostles spread out from Jerusalem, travel, and die one by one, until only John is left at Ephesus. The side list says what every apostle was doing in that year. Tap a name or a dot to **follow one apostle**: his road so far is drawn on the map, the others fade back, and a card shows that year's milestone, place, date, a short summary and its source, with a button to open the full milestone.
 - **Where the New Testament was written:** all 27 books with their likely date, place and author, and how we know the place (the book itself says, inferred from the book, church tradition, or unknown). Gold markers show each book appearing on the year map where it was written.
 - **The deaths board** compares all 14 at a glance. **The witnesses** timeline places every source between AD 30 and 450.
 - **한국어 / English** button switches the whole page. Korean uses the 개역개정 and links to the Korean Bible Society (대한성서공회). English uses the NIV and links to BibleGateway.
@@ -32,12 +32,12 @@ Only Scripture is the Bible. Everything else is marked as history or tradition. 
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript with no build step and no dependencies. Fonts come from Google Fonts.
+Plain HTML, CSS and JavaScript with no build step and no dependencies. The font is Hahmlet (Latin and Hangul) from Google Fonts.
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page structure and the security policy |
-| `styles.css` | Starlight design, light and dark mode, phone layout |
+| `styles.css` | Study Bible design (관주 성경): black and red on Bible-paper white, thumb-index tabs, chapter numerals and margin witnesses; light and dark mode, phone layout |
 | `app.js` | Map, roads, witnesses, death files, translations and all the data |
 | `favicon.svg` | Browser tab icon |
 | `og.png` | Preview image shown when the link is shared (KakaoTalk, social media, messages) |

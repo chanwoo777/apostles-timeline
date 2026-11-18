@@ -265,7 +265,8 @@ svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* One map of all the apostles */
 .ymap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;margin-top:14px;align-items:stretch}
 @media (max-width:900px){.ymap{grid-template-columns:minmax(0,1fr)}}
-.ym-frame{position:relative;align-self:start;width:100%;aspect-ratio:1.62/1;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--sea);min-width:0}
+.ym-mapcol{position:relative;align-self:start;min-width:0}
+.ym-frame{position:relative;width:100%;aspect-ratio:1.62/1;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--sea);min-width:0}
 @media (max-width:600px){.ym-frame{aspect-ratio:1.2/1}}
 .ym-head{position:absolute;top:10px;left:14px;right:150px;pointer-events:none;z-index:2}
 .ym-year{margin:0;font:700 clamp(26px,3.6vw,42px)/1 var(--f-display);letter-spacing:.06em;color:var(--ink);text-shadow:0 0 14px var(--sea),0 0 4px var(--sea)}
@@ -485,4 +486,141 @@ svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion: reduce){
   .trav .pulse{animation:none;opacity:0}
   .ms,.stop,.chip{transition:none}
+}
+
+/* Following one apostle on the year map */
+.ytr{fill:none;stroke:var(--ap);stroke-width:2.6px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ytr.trad{stroke-dasharray:2 5}
+.ytr.cur{opacity:1}
+.yst circle{fill:var(--halo);stroke:var(--ap);stroke-width:2px}
+.yd.dim,.ydead.dim{opacity:.25}
+.yd.foc circle{stroke:var(--map-ink);stroke-width:2.4px}
+.ydead{cursor:pointer}
+.ym-card{position:absolute;z-index:4;width:300px;max-width:calc(100% - 20px);padding:12px 14px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--raise);box-shadow:var(--shadow);font-size:14.5px;line-height:1.45;color:var(--ink)}
+.ym-card.dock{position:static;width:auto;max-width:none;margin-top:10px}
+.yc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.yc-name{display:inline-flex;align-items:center;gap:7px;font:700 15.5px/1.2 var(--f-display);letter-spacing:.02em}
+.yc-name i{width:10px;height:10px;border-radius:50%;background:var(--ap);flex:none}
+.yc-close{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink-2);cursor:pointer}
+.yc-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.yc-close svg,.yc-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yc-where{margin:4px 0 0;font-weight:700}
+.yc-kind{margin:2px 0 0;font-size:12.5px;color:var(--ink-3)}
+.yc-kind.scr{color:var(--t-scr)}.yc-kind.hist{color:var(--t-hist)}.yc-kind.trad{color:var(--t-later)}
+.yc-t{margin:8px 0 0;font:700 17px/1.3 var(--f-body);text-wrap:balance}
+.yc-x{margin:4px 0 0;color:var(--ink-2)}
+.yc-open{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border:0;border-radius:8px;background:var(--btn);color:var(--on-btn);font:inherit;font-weight:700;cursor:pointer}
+.yc-open:hover{filter:brightness(1.08)}
+.ys-tap{margin:-4px 0 8px;font-size:13px;color:var(--ink-3)}
+.ys-rows{display:flex;flex-direction:column;gap:2px}
+.ya{display:grid;grid-template-columns:10px minmax(0,1fr);gap:0 9px;width:100%;text-align:left;padding:7px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);font:inherit;line-height:1.3;cursor:pointer}
+.ya:hover{background:color-mix(in srgb,var(--ap) 9%,transparent)}
+.ya[aria-pressed="true"]{border-color:var(--ap);background:color-mix(in srgb,var(--ap) 13%,transparent)}
+.ya i{width:10px;height:10px;margin-top:4px;border-radius:50%;background:var(--ap)}
+.ya b{display:block;font-size:14px}
+.ya-t{display:block;font-size:13.5px;color:var(--ink-2)}
+.ya-s{display:block;font-size:12.5px;color:var(--ink-3)}
+.ya.dead,.ya.gone{opacity:.72}
+.pf-no{display:none}
+
+/* =========== Study Bible design (관주 성경) =========== */
+/* India-paper white, black ink, rubric red. Hahmlet for Latin and Hangul. Thumb-index tabs, chapter numerals, margin witnesses. */
+:root:root body{background-image:none}
+:root:root .grat{display:none}
+:root:root :is(h1,.pf-name h2,.sec-h,.df-title,.rb-title,.notes h2,.dc-name){text-transform:none;text-shadow:none}
+:root:root .seg,:root:root .seg.todo,:root:root .trav .core{filter:none}
+:root:root .pl .dot{fill:var(--map-soft)}
+:root:root .pl.on .dot,:root:root .pl.cur .dot{fill:var(--ap)}
+:root:root .chip .sw{box-shadow:none}
+:root:root :is(.profile,.detail,.roadbox,.deathfile,.ov-scroll,.wt,.dcard,.ym-side,.ntc){background:var(--panel)}
+:root:root .profile{box-shadow:var(--shadow)}
+:root:root .stop{background:var(--raise)}
+:root:root .stop.on{box-shadow:var(--shadow)}
+:root:root .stop.hist{border-left-width:1px}
+:root:root .wit{border-left-width:1px;border-left-color:var(--rule-2)}
+:root:root .wit .wn::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--tc);vertical-align:1px}
+:root:root .ntc{border-left-width:1px;border-left-color:var(--rule)}
+:root:root .ntc-bs::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px;background:var(--bc);vertical-align:0}
+:root:root .top-main{display:flex;flex-direction:column}
+:root:root h1{order:1}
+:root:root .lede{order:2}
+:root:root .eyebrow{order:3;margin-top:14px}
+:root:root .df-eyebrow{display:none}
+:root:root ::selection{background:color-mix(in srgb,var(--btn) 24%,transparent)}
+:root:root{scrollbar-color:var(--rule) transparent}
+/* ---- Study Bible tokens and layout ---- */
+:root:root{--bg:#F4F4F1; --panel:#FCFCFA; --raise:#FFFFFF; --ink:#17161A; --ink-2:#3D3B41; --ink-3:#66636B; --rule:#D6D4CF; --rule-2:#EAE8E4; --gold:#AE1420; --gold-2:#B08A2E; --btn:#AE1420; --on-btn:#FFFFFF; --on-ap:#FFFFFF; --land:#F1EFEA; --sea:#DCE3E9; --coast:#6E6B73; --river:#5F84A6; --map-ink:#17161A; --map-soft:#5E5B63; --halo:#F1EFEA; --road:#E2DFD9; --road-j:#9A958D; --trail:#66636B; --S:56%; --L:38%; --hist:#4C5865; --wash:transparent; --wash-w:0px; --shadow:0 1px 0 rgba(23,22,26,.06),0 14px 30px -18px rgba(23,22,26,.28); --f-display:"Hahmlet","Nanum Myeongjo",Georgia,serif; --f-body:"Hahmlet","Nanum Myeongjo",Georgia,serif;}
+@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){--bg:#121115; --panel:#19181D; --raise:#201F25; --ink:#ECEAE4; --ink-2:#C8C5BE; --ink-3:#9B978F; --rule:#34323A; --rule-2:#28262D; --gold:#F2685C; --gold-2:#C9A44E; --btn:#F2685C; --on-btn:#121115; --on-ap:#121115; --land:#23222A; --sea:#111016; --coast:#716D76; --river:#6E8DB0; --map-ink:#ECEAE4; --map-soft:#A29E96; --halo:#23222A; --road:#34323A; --road-j:#5A575F; --trail:#9B978F; --S:60%; --L:70%; --hist:#A9B4C1; --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 34px -18px rgba(0,0,0,.7); color-scheme:dark;}}
+:root:root[data-theme="dark"]{--bg:#121115; --panel:#19181D; --raise:#201F25; --ink:#ECEAE4; --ink-2:#C8C5BE; --ink-3:#9B978F; --rule:#34323A; --rule-2:#28262D; --gold:#F2685C; --gold-2:#C9A44E; --btn:#F2685C; --on-btn:#121115; --on-ap:#121115; --land:#23222A; --sea:#111016; --coast:#716D76; --river:#6E8DB0; --map-ink:#ECEAE4; --map-soft:#A29E96; --halo:#23222A; --road:#34323A; --road-j:#5A575F; --trail:#9B978F; --S:60%; --L:70%; --hist:#A9B4C1; --shadow:0 1px 0 rgba(0,0,0,.3),0 16px 34px -18px rgba(0,0,0,.7); color-scheme:dark;}
+
+:root:root body{font-size:17px}
+:root:root h1{font:700 clamp(2.5rem,5.2vw,4.6rem)/1.02 var(--f-display);letter-spacing:-.025em}
+:root:root .lede{font-size:18.5px;line-height:1.6;max-width:62ch}
+:root:root .eyebrow{font:600 12.5px/1.5 var(--f-body);letter-spacing:.06em;color:var(--gold)}
+:root:root .top{border-bottom:2px solid var(--ink)}
+:root:root :is(.pg-label,.facts dt,.d-h,.band,.tag,.d-count,.df-facts dt,.ov-group span,.wt-th,.notes b,.dc-row b,.dc-first b,.wtier,.ch-tier b,.wt-apsh,.ov-corner,.ys-pl){font-family:var(--f-body);letter-spacing:.08em}
+:root:root :is(.facts dt,.d-h,.df-facts dt,.notes b){color:var(--gold)}
+:root:root .sec-h{font:700 clamp(1.8rem,2.8vw,2.5rem)/1.1 var(--f-display);letter-spacing:-.015em;padding-bottom:10px;border-bottom:2px solid var(--gold);max-width:none}
+:root:root :is(.profile,.detail,.roadbox,.deathfile,.ov-scroll,.wt,.map-frame,.ym-frame,.ym-side){border-radius:3px;border:1px solid var(--rule)}
+:root:root .profile{background:var(--raise);border-top:1px solid var(--rule)}
+:root:root .profile > div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:start}
+:root:root .profile > div:first-child > *{grid-column:2}
+:root:root .pf-no{display:block;grid-column:1;grid-row:1 / span 4;font:300 clamp(3.4rem,7vw,6rem)/.82 var(--f-display);color:var(--gold);margin-top:2px;font-variant-numeric:lining-nums}
+:root:root .pf-name h2{font:700 clamp(2.1rem,3.4vw,2.9rem)/1.05 var(--f-display);letter-spacing:-.02em}
+:root:root .greek{color:var(--ink-3)}
+:root:root .tagline{font-size:19px}
+:root:root :is(.btn,.niv,.navbtn,.map-tabs,.map-tabs button,.ym-speed,.ym-speed button,.lang-sw,.lang-sw button,.yc-open){border-radius:4px}
+:root:root .btn.primary,:root:root .niv,:root:root .yc-open{background:var(--gold);border-color:var(--gold);color:var(--on-btn)}
+:root:root :is(.map-tabs,.lang-sw,.ym-speed) button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+:root:root .chip .c1{font:700 15px/1.2 var(--f-display);letter-spacing:0}
+:root:root .chip .c2{font-style:normal}
+:root:root .chip{border-radius:4px;background:var(--raise);border:1px solid var(--rule)}
+:root:root .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:none}
+:root:root .chip[aria-pressed="true"] .c2{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+:root:root .d-title{font:700 clamp(1.6rem,2.3vw,2rem)/1.15 var(--f-display);letter-spacing:-.015em}
+:root:root .d-text{font-size:18px;line-height:1.7}
+:root:root .d-text::first-letter{font-size:1.1em}
+:root:root .wit{background:none;border:0;border-bottom:1px solid var(--rule-2);border-radius:0;padding:0 0 10px}
+:root:root .ws{font-style:normal;font-size:14.5px}
+:root:root .pave{top:164px;height:12px;border:0;background:none;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);border-radius:0}
+:root:root .trail{top:169px;border-top:2px dotted var(--ink-3)}
+:root:root .ms{border-radius:999px;min-width:26px;width:auto;height:26px;padding:0 5px;top:157px;font:600 11px/22px var(--f-body);letter-spacing:0;text-align:center;background:var(--raise);border:1.5px solid var(--ink);color:var(--gold)}
+:root:root .ms.on{background:var(--gold);border-color:var(--gold);color:var(--on-btn);box-shadow:none}
+:root:root .ms.trad{border-style:dashed}
+:root:root .cn.on{background:var(--gold)}
+:root:root .stop{border-radius:3px;border:1px solid var(--rule)}
+:root:root .stop.on{border-color:var(--ink);box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}
+:root:root .stop .sd{font:600 11px/1.3 var(--f-body);letter-spacing:.05em;color:var(--gold)}
+:root:root .stop .st{font:700 16px/1.25 var(--f-display)}
+:root:root .band{background:none;border-bottom:1px solid var(--rule);border-radius:0;color:var(--ink-3)}
+:root:root .band.cur{background:none;color:var(--gold);border-bottom-color:var(--gold)}
+:root:root .key-pave{height:9px;border:0;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);background:none;border-radius:0}
+:root:root .key-trail{border-top:2px dotted var(--ink-3)}
+:root:root .seg.cur{stroke-width:3.4px}
+:root:root .pl .dot{fill:var(--ink)}
+:root:root .ym-year{text-shadow:none;color:var(--ink)}
+:root:root .ym-ctx{border-radius:3px}
+:root:root .ym-card{border-radius:3px}
+:root:root .dcard{border-radius:3px;border-top-width:3px}
+:root:root .ntc{border-radius:3px}
+@media (min-width:900px){
+  :root:root .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);align-items:start}
+  :root:root .map-frame{align-self:start}
+  :root:root .detail-scroll{position:static;display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:24px;align-items:start;padding:22px 24px}
+  :root:root .detail-scroll > *{grid-column:1}
+  :root:root #dWitBox{grid-column:2;grid-row:1 / span 12;border-left:1px solid var(--rule);padding-left:16px}
+  :root:root #dWitBox .d-h{margin-top:0}
+  :root:root .wrel{display:none}
+}
+@media (min-width:1100px){
+  :root:root .wrap{grid-template-columns:minmax(0,1fr) 200px}
+  :root:root .wrap > *{grid-column:1}
+  :root:root .top{grid-column:1 / -1}
+  :root:root .picker{grid-column:2;grid-row:2 / span 7;padding:4px 0;border:0;background:none;gap:14px}
+  :root:root .pg-label{padding-left:22px;color:var(--ink-3);font-size:10.5px}
+  :root:root .chip{width:calc(100% - 18px);margin-left:18px;border:0;border-radius:12px 0 0 12px;background:var(--ink);color:var(--bg);padding:7px 10px 7px 12px;transition:transform .25s cubic-bezier(.16,1,.3,1),background-color .2s}
+  :root:root .chip .c2{color:color-mix(in srgb,var(--bg) 66%,transparent)}
+  :root:root .chip:hover{background:color-mix(in srgb,var(--ink) 82%,var(--gold))}
+  :root:root .chip[aria-pressed="true"]{background:var(--gold);color:var(--on-btn);transform:translateX(-18px)}
+  :root:root .chip[aria-pressed="true"] .c2{color:color-mix(in srgb,var(--on-btn) 80%,transparent)}
 }

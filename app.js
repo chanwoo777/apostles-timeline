@@ -2159,7 +2159,7 @@ function renderProfile(a){
   var nS = a.stops.filter(function(s){ return !s.trad && !s.hist; }).length, nH = a.stops.filter(function(s){ return s.hist; }).length, nT = a.stops.length - nS - nH;
   var df = a.dfile, K = ko() ? a.k : null, gtk = K ? K.gtk : a.gtk;
   var after = a.def > 0 && a.id !== "judas";
-  var html = '<div><div class="pf-name"><h2>' + esc(AN(a)) + (a.id.indexOf("james") === 0 ? ' <span style="font-size:.55em;letter-spacing:.06em">' + esc(AS(a)) + '</span>' : "") + '</h2><span class="greek" lang="grc">' + esc(a.greek) + '</span></div>' +
+  var html = '<div><span class="pf-no" aria-hidden="true">' + (AP.indexOf(a) + 1) + '</span><div class="pf-name"><h2>' + esc(AN(a)) + (a.id.indexOf("james") === 0 ? ' <span style="font-size:.55em;letter-spacing:.06em">' + esc(AS(a)) + '</span>' : "") + '</h2><span class="greek" lang="grc">' + esc(a.greek) + '</span></div>' +
     '<p class="aka">' + esc(K ? K.aka : a.aka) + '</p><p class="tagline">' + esc(K ? K.tag : a.tag) + '</p>' +
     '<div class="pf-actions">' +
       (after ? '<button type="button" class="btn primary" data-jump="' + a.def + '">' + tr("after") + '</button>' : "") +
@@ -2207,7 +2207,7 @@ function buildRoad(a){
   a.stops.forEach(function(st, i){
     var top = i % 2 === 0, x = X(i), p = st.p ? PL[st.p] : null;
     var place = st.hist && st.ev ? tr("meanwhile", {p:PN(st.ev)}) : (T(st, "pn") || (p ? PN(st.p) : tr("placeUnknown")));
-    var kc = st.trad ? " trad" : st.hist ? " hist" : "";
+    var kc = (st.trad ? " trad" : st.hist ? " hist" : "") + (linkedApostles(a, st).length ? " xfer" : "");
     html += '<span class="cn ' + (top ? "t" : "b") + '" data-i="' + i + '" style="left:' + x + 'px"></span>';
     html += '<span class="ms' + kc + '" data-i="' + i + '" style="left:' + x + 'px" aria-hidden="true">' + roman(i+1) + '</span>';
     html += '<button type="button" class="stop ' + (top ? "t" : "b") + kc + '" data-i="' + i + '" style="left:' + x + 'px;width:' + cw + 'px" aria-label="' + (i+1) + '. ' + esc(T(st, "t")) + ', ' + esc(T(st, "d")) + '">' +
@@ -2616,8 +2616,22 @@ var YCTX = [[30.4,"Pentecost in Jerusalem","예루살렘의 오순절"],[33.8,"S
 })();
 
 /* ================= ONE MAP: ALL THE APOSTLES BY YEAR ================= */
+(function(){
+  var en = {
+    ymP:"Drag the years, or press play, to watch the apostles spread out from Jerusalem. Tap a dot or a name to follow that apostle: his road so far is drawn on the map, and a card shows what he was doing in that year. A filled dot is a place named in Scripture, a ring is a place given by tradition, and † marks where an apostle died. Gold book markers appear where each New Testament book was written.",
+    ysIn:"What they were doing in {y}", ysTap:"Tap a name to follow that apostle on the map.",
+    ycOpen:"Open this milestone", ycMove:"On the way to {p}", ycDied:"Died at {p}", ycClose:"Close", ycRoad:"His road so far"
+  };
+  var ko = {
+    ymP:"연도를 끌거나 재생 버튼을 눌러 사도들이 예루살렘에서 흩어져 나가는 모습을 보세요. 점이나 이름을 누르면 그 사도를 따라갑니다. 지금까지 걸어온 길이 지도에 그려지고, 그해에 무엇을 하고 있었는지 카드로 보여 줍니다. 채워진 점은 성경에 기록된 장소, 고리는 전승이 전하는 장소이고, †는 사도가 죽은 곳입니다. 금색 책 표시는 신약 성경 각 권이 쓰인 곳에 나타납니다.",
+    ysIn:"{y}에 사도들이 한 일", ysTap:"이름을 누르면 지도에서 그 사도를 따라갑니다.",
+    ycOpen:"이 이정표 열기", ycMove:"{p} 방향으로 이동 중", ycDied:"{p}에서 죽음", ycClose:"닫기", ycRoad:"지금까지의 길"
+  };
+  for(var k in en) EN[k] = en[k];
+  for(k in ko) KO.ui[k] = ko[k];
+})();
 var YMIN = 30.4, YMAX = 100;
-var YM = {svg:null, frame:null, gDots:null, gBooks:null, gLab:null, regs:[], k:1, year:YMIN, playing:false, books:true, raf:0, t0:0, hl:null, side:"", speed:1};
+var YM = {svg:null, frame:null, gDots:null, gBooks:null, gLab:null, regs:[], k:1, year:YMIN, playing:false, books:true, raf:0, t0:0, hl:null, side:"", speed:1, focus:null, pos:{}, cardHtml:"", gTrail:null};
 var YSTART = {paul:34.1, matthias:30.35};
 
 function ymDrawBase(target){
@@ -2656,6 +2670,19 @@ function ymTimeline(a){
   return tl;
 }
 function smooth(t){ return t * t * (3 - 2 * t); }
+/* the milestone that says what an apostle was doing in year Y */
+function ymAct(a, Y, s){
+  if(s.dead || s.gone) return a.stops.length - 1;
+  if(s.move) return s.i;
+  var best = s.i;
+  for(var j=0;j<a.stops.length;j++){ var st = a.stops[j]; if(!st.hist && st.y <= Y + 1e-6) best = j; }
+  return best;
+}
+function ymExcerpt(st){
+  var x = T(st, "x") || "", m = x.match(/^[\s\S]*?[.!?](?=\s|$)/), s = m ? m[0] : x;
+  if(s.length > 190) s = s.slice(0, 186).replace(/\s+\S*$/, "") + "…";
+  return s;
+}
 /* where an apostle is in year Y */
 function ymState(a, Y){
   if(a.id === "judas") return null;
@@ -2704,14 +2731,20 @@ function ymRender(){
     var r = 6.5 + n * 1.7, ang = -Math.PI / 2 + i * 2 * Math.PI / n;
     return [Math.cos(ang) * r, Math.sin(ang) * r];
   }
+  YM.pos = {};
+  var F = YM.focus;
+  function fc(a){ return F ? (F === a.id ? ' foc' : ' dim') : ''; }
   function dot(a, s, x, y){
-    return '<g class="yd apc' + (s.trad ? ' trad' : '') + (s.unsure ? ' unsure' : '') + '" data-ap="' + a.id + '" data-i="' + s.i + '" style="' + apColorStyle(a) + '" ' + tf(x, y, k) + '><circle r="6"></circle><title>' + esc(apName(a)) + '</title></g>';
+    YM.pos[a.id] = [x, y];
+    return '<g class="yd apc' + (s.trad ? ' trad' : '') + (s.unsure ? ' unsure' : '') + fc(a) + '" data-ap="' + a.id + '" data-i="' + s.i + '" style="' + apColorStyle(a) + '" ' + tf(x, y, k) + '><circle r="' + (F === a.id ? 7.5 : 6) + '"></circle><title>' + esc(apName(a)) + '</title></g>';
   }
   deadOrder.forEach(function(key){
     var c = P(PL[key].ll), list = dead[key];
     list.forEach(function(a, i){
       var off = ring(list.length, i);
-      html += '<g class="ydead apc" style="' + apColorStyle(a) + '" ' + tf(c[0] + (off[0] * 0.8) * k, c[1] + (12 + off[1] * 0.8) * k, k) + '><text y="5">†</text><title>' + esc(apName(a) + " · " + DS(a)) + '</title></g>';
+      var dx = c[0] + (off[0] * 0.8) * k, dy = c[1] + (12 + off[1] * 0.8) * k;
+      YM.pos[a.id] = [dx, dy];
+      html += '<g class="ydead apc' + fc(a) + '" data-ap="' + a.id + '" style="' + apColorStyle(a) + '" ' + tf(dx, dy, k) + '><text y="5">†</text><title>' + esc(apName(a) + " · " + DS(a)) + '</title></g>';
     });
   });
   order.forEach(function(key){
@@ -2730,6 +2763,35 @@ function ymRender(){
     placed.push(box);
     labels += '<g class="ylab" ' + tf(x, y, k) + '><text>' + esc(name) + '</text></g>';
   });
+  var trail = "";
+  if(F){
+    var fa = BY[F], fs = ymState(fa, Y);
+    if(fs && !fs.gone){
+      var ftl = ymTimeline(fa), prevE = null, stations = {}, sOrder = [];
+      ftl.forEach(function(e){
+        if(e.y > Y + 1e-6) return;
+        if(fs.dead && e.y > fa.death.y + 0.01) return;
+        if(prevE && prevE.k !== e.k){
+          var pts = bend(P(PL[prevE.k].ll), P(PL[e.k].ll));
+          if(pts) trail += '<path class="ytr' + (e.trad ? ' trad' : '') + '" d="' + dpath(pts) + '"></path>';
+        }
+        if(!stations[e.k]){ stations[e.k] = []; sOrder.push(e.k); }
+        stations[e.k].push(e.i);
+        prevE = e;
+      });
+      if(fs.move && prevE) trail += '<path class="ytr cur' + (fs.trad ? ' trad' : '') + '" d="' + dpath([P(PL[prevE.k].ll), fs.xy]) + '"></path>';
+      sOrder.forEach(function(key){
+        var c = P(PL[key].ll), titles = stations[key].map(function(i){ return T(fa.stops[i], "t"); });
+        trail += '<g class="yst" ' + tf(c[0], c[1], k) + '><circle r="3.6"></circle><title>' + esc(PN(key) + " · " + titles.join(" / ")) + '</title></g>';
+        var name = PN(key), wpx = name.length * (ko() ? 12 : 6.8) + 8, x = c[0] + 8 * k, y = c[1] + 4 * k;
+        var box = [x, y - 12 * k, x + wpx * k, y + 4 * k], hit = false;
+        for(var q=0;q<placed.length;q++){ var bb = placed[q]; if(!(box[2] < bb[0] || box[0] > bb[2] || box[3] < bb[1] || box[1] > bb[3])){ hit = true; break; } }
+        if(!hit){ placed.push(box); labels += '<g class="ylab yst-l" ' + tf(x, y, k) + '><text>' + esc(name) + '</text></g>'; }
+      });
+    }
+    YM.gTrail.setAttribute("style", apColorStyle(fa));
+  }
+  YM.gTrail.innerHTML = trail;
   YM.gLab.innerHTML = labels;
 
   /* New Testament books written so far */
@@ -2760,22 +2822,61 @@ function ymRender(){
 
   var nDead = 0; deadOrder.forEach(function(key){ nDead += dead[key].length; });
   var nLive = moving.length; order.forEach(function(key){ nLive += groups[key].length; });
-  function chip(a, idx, extra){ return '<button type="button" class="wtap apc" data-ap="' + a.id + '" data-i="' + idx + '" style="' + apColorStyle(a) + '"><i></i>' + esc(apShort(a)) + (extra || "") + '</button>'; }
-  var sh = '<p class="ys-h">' + esc(tr("ysIn", {y:ymLabelYear(Y)})) + '</p><p class="ys-c">' + esc(tr("ysCount", {a:nLive, d:nDead}) + (gone.length ? tr("ysCountU", {u:gone.length}) : "")) + '</p>';
+  function row(a, s){
+    var i = ymAct(a, Y, s), st = a.stops[i], on = F === a.id;
+    var sub = s.move ? tr("ycMove", {p:PN(s.to)}) : s.dead ? "† " + DS(a) : "";
+    return '<button type="button" class="ya apc' + (s.dead ? ' dead' : '') + (s.gone ? ' gone' : '') + '" data-ap="' + a.id + '" style="' + apColorStyle(a) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i></i><span class="ya-b"><b>' + esc(apName(a)) + '</b><span class="ya-t">' + esc(s.gone ? tr("ysGone") : T(st, "t")) + '</span>' + (sub ? '<span class="ya-s">' + esc(sub) + '</span>' : '') + '</span></button>';
+  }
+  var sh = '<p class="ys-h">' + esc(tr("ysIn", {y:ymLabelYear(Y)})) + '</p><p class="ys-c">' + esc(tr("ysCount", {a:nLive, d:nDead}) + (gone.length ? tr("ysCountU", {u:gone.length}) : "")) + '</p><p class="ys-tap">' + esc(tr("ysTap")) + '</p>';
   order.slice().sort(function(p, q){ return groups[q].length - groups[p].length; }).forEach(function(key){
-    sh += '<div class="ys-g"><p class="ys-pl">' + esc(PN(key)) + ' <span>' + groups[key].length + '</span></p><div class="ys-aps">' + groups[key].map(function(o){ return chip(o.a, o.s.i); }).join("") + '</div></div>';
+    sh += '<div class="ys-g"><p class="ys-pl">' + esc(PN(key)) + ' <span>' + groups[key].length + '</span></p><div class="ys-rows">' + groups[key].map(function(o){ return row(o.a, o.s); }).join("") + '</div></div>';
   });
-  if(moving.length) sh += '<div class="ys-g"><p class="ys-pl">' + esc(tr("ysMoving")) + '</p><div class="ys-aps">' + moving.map(function(o){ return chip(o.a, o.s.i, ' → ' + esc(PN(o.s.to))); }).join("") + '</div></div>';
+  if(moving.length) sh += '<div class="ys-g"><p class="ys-pl">' + esc(tr("ysMoving")) + '</p><div class="ys-rows">' + moving.map(function(o){ return row(o.a, o.s); }).join("") + '</div></div>';
   if(nDead){
-    sh += '<div class="ys-g ys-dead"><p class="ys-pl">† ' + esc(tr("ysDied")) + '</p><div class="ys-aps">';
-    deadOrder.forEach(function(key){ dead[key].forEach(function(a){ sh += chip(a, a.stops.length - 1, ' · ' + esc(PN(key))); }); });
+    sh += '<div class="ys-g ys-dead"><p class="ys-pl">† ' + esc(tr("ysDied")) + '</p><div class="ys-rows">';
+    deadOrder.forEach(function(key){ dead[key].forEach(function(a){ sh += row(a, ymState(a, Y)); }); });
     sh += '</div></div>';
   }
-  if(gone.length) sh += '<div class="ys-g ys-gone"><p class="ys-pl">' + esc(tr("ysGone")) + '</p><div class="ys-aps">' + gone.map(function(a){ return chip(a, a.stops.length - 1); }).join("") + '</div></div>';
+  if(gone.length) sh += '<div class="ys-g ys-gone"><p class="ys-pl">' + esc(tr("ysGone")) + '</p><div class="ys-rows">' + gone.map(function(a){ return row(a, ymState(a, Y)); }).join("") + '</div></div>';
   if(YM.books) sh += '<p class="ys-books">' + esc(tr("ysBooks", {n:nb})) + '</p>';
   if(sh !== YM.side){ $("ymSide").innerHTML = sh; YM.side = sh; }
+  ymCard();
 }
 
+function ymCard(){
+  var el = $("ymCard");
+  if(!YM.focus){ el.hidden = true; YM.cardHtml = ""; return; }
+  var a = BY[YM.focus], s = ymState(a, YM.year);
+  if(!s){ el.hidden = true; return; }
+  var i = ymAct(a, YM.year, s), st = a.stops[i];
+  var place = s.move ? tr("ycMove", {p:PN(s.to)}) : s.dead ? tr("ycDied", {p:PN(s.k)}) : s.gone ? tr("ysGone") : PN(s.k);
+  var kind = st.trad ? tr("tagTrad") : st.hist ? tr("tagHist") : tr("tagScr");
+  var html = '<div class="yc-head"><span class="yc-name apc" style="' + apColorStyle(a) + '"><i></i>' + esc(apName(a)) + '</span>' +
+      '<button type="button" class="yc-close" data-yc="close" aria-label="' + esc(tr("ycClose")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<p class="yc-where">' + esc(ymLabelYear(YM.year) + " · " + place) + '</p>' +
+    '<p class="yc-kind ' + (st.trad ? "trad" : st.hist ? "hist" : "scr") + '">' + esc(kind + " · " + T(st, "d")) + '</p>' +
+    '<h4 class="yc-t">' + esc(T(st, "t")) + '</h4>' +
+    '<p class="yc-x">' + esc(ymExcerpt(st)) + '</p>' +
+    '<button type="button" class="yc-open" data-yc="open" data-ap="' + a.id + '" data-i="' + i + '">' + esc(tr("ycOpen")) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+  if(html !== YM.cardHtml){ el.innerHTML = html; YM.cardHtml = html; }
+  el.hidden = false;
+  var fr = YM.frame.getBoundingClientRect();
+  if(fr.width < 600){ el.classList.add("dock"); el.style.left = ""; el.style.top = ""; return; }
+  el.classList.remove("dock");
+  var p = YM.pos[a.id], m = YM.svg.getScreenCTM();
+  if(!p || !m) return;
+  var pt = YM.svg.createSVGPoint(); pt.x = p[0]; pt.y = p[1];
+  var sp = pt.matrixTransform(m), x = sp.x - fr.left, y = sp.y - fr.top;
+  var w = el.offsetWidth || 300, h = el.offsetHeight || 230;
+  var left = x + 20; if(left + w > fr.width - 10) left = x - 20 - w;
+  el.style.left = clamp(left, 10, Math.max(10, fr.width - w - 10)) + "px";
+  el.style.top = clamp(y - h / 2, 10, Math.max(10, fr.height - h - 10)) + "px";
+}
+function ymFocus(id){
+  YM.focus = (id && YM.focus !== id) ? id : null;
+  YM.side = "";
+  ymRender();
+}
 function ymSet(Y){ YM.year = clamp(Y, YMIN, YMAX); ymRender(); }
 function ymPlay(on){
   YM.playing = on;
@@ -2799,6 +2900,7 @@ function ymInit(){
   YM.svg.setAttribute("viewBox", "0 0 " + EXT.w.toFixed(1) + " " + EXT.h.toFixed(1));
   YM.regs = ymDrawBase(YM.svg);
   YM.gBooks = S("g", null, YM.svg);
+  YM.gTrail = S("g", {class:"apc"}, YM.svg);
   YM.gLab = S("g", null, YM.svg);
   YM.gDots = S("g", null, YM.svg);
   var ticks = "";
@@ -2814,22 +2916,27 @@ function ymInit(){
     this.querySelectorAll("[data-sp]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
   });
   $("ymBooks").addEventListener("click", function(){ YM.books = !YM.books; this.setAttribute("aria-pressed", YM.books ? "true" : "false"); ymRender(); });
-  function openAp(ev){
-    var b = ev.target.closest("[data-ap]"); if(!b) return;
-    ymPlay(false);
-    go(b.getAttribute("data-ap"), +b.getAttribute("data-i"));
-    scrollToEl($("journey"));
-  }
   YM.svg.addEventListener("click", function(ev){
     var bk = ev.target.closest("[data-nt]");
     if(bk){ var c = document.querySelector('#ntList [data-ntc="' + bk.getAttribute("data-nt") + '"]'); if(c){ scrollToEl(c); c.classList.add("hl"); setTimeout(function(){ c.classList.remove("hl"); }, 2200); } return; }
-    openAp(ev);
+    var d = ev.target.closest("[data-ap]");
+    ymFocus(d ? d.getAttribute("data-ap") : null);
   });
-  $("ymSide").addEventListener("click", openAp);
+  $("ymSide").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-ap]"); if(b) ymFocus(b.getAttribute("data-ap"));
+  });
+  $("ymCard").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-yc]"); if(!b) return;
+    if(b.getAttribute("data-yc") === "close"){ ymFocus(null); return; }
+    ymPlay(false);
+    go(b.getAttribute("data-ap"), +b.getAttribute("data-i"));
+    scrollToEl($("journey"));
+  });
+  $("ymCard").addEventListener("keydown", function(ev){ if(ev.key === "Escape") ymFocus(null); });
   ymRelabel(); ymScale(); ymPlay(false); ymSet(YMIN);
   if(window.ResizeObserver) new ResizeObserver(function(){ ymScale(); ymRender(); }).observe(YM.frame);
   ntBuild();
-  onLang.push(function(){ ymRelabel(); YM.side = ""; ymPlay(YM.playing); ymRender(); ntBuild(); });
+  onLang.push(function(){ ymRelabel(); YM.side = ""; YM.cardHtml = ""; ymPlay(YM.playing); ymRender(); ntBuild(); });
 }
 
 /* ================= NEW TESTAMENT LIST ================= */

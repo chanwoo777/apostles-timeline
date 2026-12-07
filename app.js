@@ -3046,8 +3046,99 @@ function onResize(){
 }
 if(window.ResizeObserver){ new ResizeObserver(onResize).observe(frame); } else window.addEventListener("resize", onResize);
 
+
+/* ================= Lamplight: top bar, italic headline turn, Greek letter field ================= */
+var OVT = {
+  en:{l:"Acts 1:8 · to the ends of the earth", c:"Fourteen roads, <i>one century</i>", chip:"Milestones", hint:"Choose an apostle below", fcap:'<span lang="grc">ἀπόστολοι</span> means “those who are sent”. Move through the letters to scatter them; tap to send them out.'},
+  ko:{l:"사도행전 1:8 · 땅 끝까지", c:"열네 길, <i>한 세기</i>", chip:"이정표", hint:"아래에서 사도를 고르세요", fcap:'<span lang="grc">ἀπόστολοι</span>는 ‘보냄을 받은 사람들’이라는 뜻입니다. 글자 사이로 움직이면 흩어지고, 누르면 사방으로 퍼져 나갑니다.'}
+};
+function ovTotal(){ return AP.reduce(function(n, a){ return n + a.stops.length; }, 0); }
+function ovApply(){
+  var T2 = OVT[ko() ? "ko" : "en"];
+  document.querySelectorAll("[data-ob]").forEach(function(el){
+    var k = el.getAttribute("data-ob");
+    if(k === "chip") el.innerHTML = esc(T2.chip) + ' <b>' + ovTotal() + '</b>';
+    else if(T2[k] != null) el.innerHTML = T2[k];
+  });
+  var h = document.querySelector("h1");
+  if(h && !h.querySelector("em")){
+    var t = h.textContent, m = ko() ? t.match(/^(.*\s)(\S+)$/) : t.match(/^(.*?)\s+(on the Way)$/);
+    if(m) h.innerHTML = esc(ko() ? m[1] : m[1] + " ") + "<em>" + esc(m[2]) + "</em>";
+  }
+}
+function ovDecor(){
+  var pn = $("profile").querySelector(".pf-no"); if(pn) pn.setAttribute("data-n", ("0" + pn.textContent.trim()).slice(-2));
+}
+
+/* Lamplight: Greek letters that spell ΑΠΟΣΤΟΛΟΙ, scatter under the pointer and are sent out by a tap */
+var GF = {on:false, cv:null, ctx:null, P:[], W:0, H:0, gap:6, mx:-1e4, my:-1e4, pulses:[], raf:0, vis:true, ink:"#F4EAD2", gold:"#E9C27A"};
+function gfStart(){
+  var host = $("ovField"); if(!host) return;
+  if(!GF.cv){
+    GF.cv = document.createElement("canvas"); GF.cv.setAttribute("aria-hidden", "true"); host.insertBefore(GF.cv, host.firstChild);
+    GF.ctx = GF.cv.getContext("2d");
+    var pos = function(e){ var r = GF.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    GF.cv.addEventListener("pointermove", function(e){ var p = pos(e); GF.mx = p[0]; GF.my = p[1]; gfKick(); });
+    GF.cv.addEventListener("pointerleave", function(){ GF.mx = GF.my = -1e4; });
+    GF.cv.addEventListener("click", function(e){ var p = pos(e); GF.pulses.push({x:p[0], y:p[1], r:0}); gfKick(); });
+    if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(function(){ if(GF.on) gfLayout(); }, 120); }).observe(host); }
+    if(window.IntersectionObserver) new IntersectionObserver(function(en){ GF.vis = en[0].isIntersecting; if(GF.vis) gfKick(); }).observe(host);
+  }
+  GF.on = true; gfLayout();
+}
+function gfStop(){ GF.on = false; if(GF.raf) cancelAnimationFrame(GF.raf); GF.raf = 0; }
+function gfLayout(){
+  var host = $("ovField"), r = host.getBoundingClientRect(); if(r.width < 20 || r.height < 20) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1), cs = getComputedStyle(document.documentElement);
+  GF.ink = cs.getPropertyValue("--ink").trim() || GF.ink; GF.gold = cs.getPropertyValue("--gold").trim() || GF.gold;
+  GF.W = r.width; GF.H = r.height; GF.cv.width = Math.round(GF.W * dpr); GF.cv.height = Math.round(GF.H * dpr); GF.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var off = document.createElement("canvas"); off.width = Math.ceil(GF.W); off.height = Math.ceil(GF.H);
+  var oc = off.getContext("2d"), word = "ΑΠΟΣΤΟΛΟΙ", fs = Math.min(GF.H * 0.74, GF.W / (word.length * 0.8));
+  oc.font = "700 " + fs + "px Georgia, 'Times New Roman', serif"; oc.textAlign = "center"; oc.textBaseline = "middle";
+  oc.fillText(word, GF.W / 2, GF.H * 0.48);
+  var data = oc.getImageData(0, 0, off.width, off.height).data, gap = Math.max(4, Math.round(fs / 23)), CH = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ", old = GF.P;
+  GF.P = []; GF.gap = gap;
+  for(var y = 0; y < off.height; y += gap) for(var x = 0; x < off.width; x += gap){
+    if(data[(y * off.width + x) * 4 + 3] > 140){
+      var o = old[GF.P.length];
+      GF.P.push({hx:x, hy:y, x:o ? o.x : GF.W / 2 + (Math.random() - .5) * GF.W, y:o ? o.y : GF.H / 2 + (Math.random() - .5) * GF.H, vx:0, vy:0, c:CH[(Math.random() * CH.length) | 0]});
+    }
+  }
+  if(reduced) GF.P.forEach(function(p){ p.x = p.hx; p.y = p.hy; });
+  gfDraw(); gfKick();
+}
+function gfKick(){ if(GF.on && !GF.raf && GF.vis && !reduced) GF.raf = requestAnimationFrame(gfTick); }
+function gfStep(){
+  var moving = 0, R = 74;
+  GF.pulses.forEach(function(q){ q.r += 8; });
+  GF.pulses = GF.pulses.filter(function(q){ return q.r < Math.max(GF.W, GF.H) * 1.1; });
+  GF.P.forEach(function(p){
+    var ax = (p.hx - p.x) * 0.04, ay = (p.hy - p.y) * 0.04, dx = p.x - GF.mx, dy = p.y - GF.my, d2 = dx * dx + dy * dy;
+    if(d2 < R * R){ var d = Math.sqrt(d2) || 1, f = (1 - d / R) * 3.4; ax += dx / d * f; ay += dy / d * f; }
+    GF.pulses.forEach(function(q){ var ex = p.x - q.x, ey = p.y - q.y, e = Math.sqrt(ex * ex + ey * ey) || 1, band = Math.abs(e - q.r); if(band < 24){ var f2 = (1 - band / 24) * 6; ax += ex / e * f2; ay += ey / e * f2; } });
+    p.vx = (p.vx + ax) * 0.84; p.vy = (p.vy + ay) * 0.84; p.x += p.vx; p.y += p.vy;
+    if(Math.abs(p.vx) + Math.abs(p.vy) > 0.04 || Math.abs(p.hx - p.x) + Math.abs(p.hy - p.y) > 0.4) moving++;
+  });
+  return moving;
+}
+function gfTick(){ GF.raf = 0; if(!GF.on) return; var m = gfStep(); gfDraw(); if(m || GF.pulses.length) gfKick(); }
+function gfDraw(){
+  var c = GF.ctx; if(!c) return;
+  c.clearRect(0, 0, GF.W, GF.H); c.font = "400 " + Math.max(7, GF.gap * 1.3) + "px Georgia, 'Times New Roman', serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  GF.P.forEach(function(p){ var sp = Math.min(1, (Math.abs(p.vx) + Math.abs(p.vy)) / 5); c.globalAlpha = 0.5 + 0.5 * (1 - sp); c.fillStyle = sp > 0.3 ? GF.gold : GF.ink; c.fillText(p.c, p.x, p.y); });
+  c.globalAlpha = 1;
+}
+
+function initOv(){
+  if(window.MutationObserver) new MutationObserver(ovDecor).observe($("profile"), {childList:true});
+  ovDecor(); ovApply();
+  onLang.push(ovApply); onLang.push(function(){ if(GF.on) gfLayout(); });
+  setTimeout(gfStart, 60);
+}
+
 /* boot */
 initLang();
+initOv();
 buildPicker();
 buildOverview();
 buildBoard();

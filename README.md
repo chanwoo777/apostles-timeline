@@ -17,7 +17,8 @@ An interactive road map of the twelve apostles, Matthias and Paul, from the day 
 - **Where the New Testament was written:** all 27 books with their likely date, place and author, and how we know the place (the book itself says, inferred from the book, church tradition, or unknown). Gold markers show each book appearing on the year map where it was written.
 - **The deaths board** compares all 14 at a glance. **The witnesses** timeline places every source between AD 30 and 450.
 - **한국어 / English** button switches the whole page. Korean uses the 개역개정 and links to the Korean Bible Society (대한성서공회). English uses the NIV and links to BibleGateway.
-- **Light and dark mode,** and a layout that works on a phone.
+- **The opening letters:** the word ΑΠΟΣΤΟΛΟΙ (apostles, "those who are sent") is spelled out in small Greek letters. Move through them to scatter them, or tap to send them out.
+- **A dark, lamp-lit design,** and a layout that works on a phone.
 
 ## Sources and text / 출처
 
@@ -32,13 +33,13 @@ Only Scripture is the Bible. Everything else is marked as history or tradition. 
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript with no build step and no dependencies. The font is Hahmlet (Latin and Hangul) from Google Fonts.
+Plain HTML, CSS and JavaScript with no build step and no dependencies. Fonts come from Google Fonts: Instrument Serif for headlines, Hanken Grotesk for text and IBM Plex Mono for labels, with Song Myung and Gothic A1 for Korean.
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page structure and the security policy |
-| `styles.css` | Study Bible design (관주 성경): black and red on Bible-paper white, thumb-index tabs, chapter numerals and margin witnesses; light and dark mode, phone layout |
-| `app.js` | Map, roads, witnesses, death files, translations and all the data |
+| `styles.css` | Lamplight design (등잔불): cream and gold on dark sepia, italic serif headlines, small mono labels and a numbered index of the apostles; phone layout |
+| `app.js` | Map, roads, witnesses, death files, translations, the Greek letter field and all the data |
 | `favicon.svg` | Browser tab icon |
 | `og.png` | Preview image shown when the link is shared (KakaoTalk, social media, messages) |
 

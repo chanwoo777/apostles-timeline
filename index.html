@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Song+Myung&family=Gothic+A1:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=7ef5858278">
-<script src="app.js?v=9526285efd" defer></script>
+<link rel="stylesheet" href="styles.css?v=b962642c8d">
+<script src="app.js?v=1791d0e8d8" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -93,10 +93,12 @@
         <h3 class="rb-title" id="rbTitle"></h3>
         <span class="rb-hint" data-i18n="rbHint">Scroll or drag along the road · tap a milestone · arrow keys work too</span>
         <div class="rb-ctrl">
+          <button type="button" class="btn walkbtn" id="walkBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span id="walkLab">Walk with him</span></button>
           <button type="button" class="navbtn" id="prev" aria-label="Previous milestone"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" class="navbtn" id="next" aria-label="Next milestone"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
+      <div class="walk-bar" id="walkBar" hidden><i></i></div>
       <div class="road-scroll" id="roadScroll" tabindex="0" role="group" aria-label="Milestones on the road. Use the left and right arrow keys to move.">
         <div class="track" id="track"></div>
       </div>
@@ -148,6 +150,7 @@
   <section aria-labelledby="wtH">
     <h2 class="sec-h" id="wtH" data-i18n="wtH">The Witnesses</h2>
     <p class="sec-p" data-i18n="wtP">Every source quoted on these roads, placed on one line from the resurrection to AD 450. The closer a witness stands to AD 30, the more weight historians give it. Legends written centuries later are shown so you can see where popular stories come from.</p>
+    <div class="wt-zoom" id="wtZoom" role="group" aria-label="Time span · 기간"></div>
     <div class="wt" id="wt"></div>
   </section>
 
@@ -159,7 +162,9 @@
     <div data-i18n="note4"><b>Same names, different people</b><p>Philip the evangelist (Acts 6:5; 8:4-40; 21:8), who baptized the Ethiopian official, was one of the Seven, not Philip the apostle. James the Lord’s brother (Galatians 1:19; Acts 15:13), who led the Jerusalem church, is usually seen as a different man from both apostles named James. John Mark is not John the apostle.</p></div>
     <div data-i18n="note5"><b>Others called apostles</b><p>The New Testament also calls Barnabas (Acts 14:14), James the Lord’s brother (Galatians 1:19), and Andronicus and Junia (Romans 16:7) apostles, in the wider sense of messengers sent out by the church. This map follows the Twelve, Matthias and Paul.</p></div>
     <div data-i18n="note6"><b>The text and the map</b><p>Every milestone is retold in plain words from the NIV, with short quotations, and links to the full passage on <a href="https://www.biblegateway.com/versions/New-International-Version-NIV-Bible/" target="_blank" rel="noopener noreferrer">BibleGateway</a>. Coastlines come from Natural Earth and are simplified. Routes join known places; the Bible rarely names the roads taken.</p></div>
+    <p class="walk-reset"><span data-i18n="resetTxt">Your walked milestones, seals and guesses are saved only in this browser.</span> <button type="button" class="btn" id="walkReset" data-i18n="resetBtn">Start over</button></p>
   </section>
 </div>
+<div class="walk-toast" id="walkToast" role="status" aria-live="polite"></div>
 </body>
 </html>

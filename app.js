@@ -2142,7 +2142,7 @@ function buildPicker(){
     html += '<div class="pgroup"><p class="pg-label">' + esc(GRL(gr)) + '</p><div class="pg-row">';
     AP.filter(function(a){ return a.grp === gr.g; }).forEach(function(a){
       html += '<button type="button" class="chip apc' + (a.id === "judas" ? " fallen" : "") + '" data-ap="' + a.id + '" style="' + apColorStyle(a) + '" aria-pressed="false">' +
-        '<span class="sw"></span><span><span class="c1">' + esc(AN(a)) + '</span><span class="c2">' + esc(AS(a)) + '</span></span></button>';
+        '<span class="sw"></span><span><span class="c1">' + esc(AN(a)) + '</span>' + sealHtml(a) + '<span class="c2">' + esc(AS(a)) + '</span></span></button>';
     });
     html += "</div></div>";
   });
@@ -2209,7 +2209,7 @@ function buildRoad(a){
     var place = st.hist && st.ev ? tr("meanwhile", {p:PN(st.ev)}) : (T(st, "pn") || (p ? PN(st.p) : tr("placeUnknown")));
     var kc = (st.trad ? " trad" : st.hist ? " hist" : "") + (linkedApostles(a, st).length ? " xfer" : "");
     html += '<span class="cn ' + (top ? "t" : "b") + '" data-i="' + i + '" style="left:' + x + 'px"></span>';
-    html += '<span class="ms' + kc + '" data-i="' + i + '" style="left:' + x + 'px" aria-hidden="true">' + roman(i+1) + '</span>';
+    html += '<span class="ms' + kc + (seenHas(a, i) ? " seen" : "") + '" data-i="' + i + '" style="left:' + x + 'px" aria-hidden="true">' + roman(i+1) + '</span>';
     html += '<button type="button" class="stop ' + (top ? "t" : "b") + kc + '" data-i="' + i + '" style="left:' + x + 'px;width:' + cw + 'px" aria-label="' + (i+1) + '. ' + esc(T(st, "t")) + ', ' + esc(T(st, "d")) + '">' +
       '<span class="sd">' + esc(T(st, "d")) + (st.trad ? tr("sdTrad") : st.hist ? tr("sdHist") : "") + '</span><span class="st">' + esc(T(st, "t")) + '</span><span class="sp">' + esc(place) + '</span></button>';
   });
@@ -2419,35 +2419,55 @@ function renderDeath(a){
   var df = a.dfile, el = $("deathFile");
   if(!df){ el.hidden = true; return; }
   el.hidden = false;
-  var dy = a.death.y;
-  var html = '<div class="df-head"><div><p class="df-eyebrow">' + tr("dfEyebrow") + '</p><h3 class="df-title" id="dfH">' + esc(tr("dfTitle", {n:apName(a)})) + '</h3></div>' +
+  var dy = a.death.y, g = WALK.guess[a.id], pending = !g && !!firstEra(a);
+  var html = '<div class="df-head"><div><p class="df-eyebrow">' + tr("dfEyebrow") + '</p><h3 class="df-title" id="dfH" tabindex="-1">' + esc(tr("dfTitle", {n:apName(a)})) + '</h3></div>' +
     '<div class="df-verdict"><span class="vchip lv' + df.lv + '">' + esc(DFv(a, "v")) + '</span>' + pips(df.lv) + '<span class="df-lvl">' + esc(LVN(df.lv)) + '</span></div></div>' +
+    '<p class="df-lvtext">' + esc(tr("strength", {l:df.lv})) + ': ' + esc(LVT[df.lv][ko() ? 1 : 0]) + '</p>';
+  if(pending) html += guessHtml(a);
+  html += '<div class="df-body"' + (pending ? ' hidden' : '') + '>' + (g && g !== "skip" ? guessResult(a, g) : '') +
     '<dl class="df-facts"><div><dt>' + tr("dfHow") + '</dt><dd>' + esc(DFv(a, "how")) + '</dd></div><div><dt>' + tr("dfWhere") + '</dt><dd>' + esc(DFv(a, "where")) + '</dd></div><div><dt>' + tr("dfWhen") + '</dt><dd>' + esc(DFv(a, "when")) + '</dd></div><div><dt>' + tr("dfBy") + '</dt><dd>' + esc(DFv(a, "by")) + '</dd></div></dl>' +
     '<p class="df-sum">' + esc(DFv(a, "sum")) + '</p>' +
     '<div class="df-cols"><div class="df-chain"><h4 class="d-h">' + tr("dfChain") + ' <span class="d-h2">' + tr("witH2") + '</span></h4><ol class="chain">';
+  var nW = df.wit.length, fold = nW > 4, shown = 0;
   df.wit.forEach(function(w, j){
     var isS = w[0] === "scr", W = isS ? null : WIT[w[0]];
     if(!isS && !W) return;
     var k = isS ? "scr" : W.k;
-    var g = (!isS && dy != null) ? Math.max(0, W.y - dy) : null;
-    var bar = g == null ? 0 : Math.min(100, Math.sqrt(g) / Math.sqrt(400) * 100);
+    var g2 = (!isS && dy != null) ? Math.max(0, W.y - dy) : null;
+    var bar = g2 == null ? 0 : Math.min(100, Math.sqrt(g2) / Math.sqrt(400) * 100);
     var gap = (!isS && dy != null) ? gapText(W, dy) : "";
-    html += '<li class="ch t-' + k + '"><div class="ch-when"><b>' + esc(isS ? tr("scripture") : witDate(W)) + '</b>' + (gap ? '<span>' + esc(gap) + '</span>' : '') +
-      (g != null && W.k !== "arch" ? '<span class="gapbar" aria-hidden="true"><i style="width:' + Math.max(3, bar).toFixed(1) + '%"></i></span>' : '') + '</div>' +
+    var xtra = fold && shown >= 3; shown++;
+    html += '<li class="ch t-' + k + (xtra ? ' xtra' : '') + '"' + (xtra ? ' hidden' : '') + '><div class="ch-when"><b>' + esc(isS ? tr("scripture") : witDate(W)) + '</b>' + (gap ? '<span>' + esc(gap) + '</span>' : '') +
+      (g2 != null && W.k !== "arch" ? '<span class="gapbar" aria-hidden="true"><i style="width:' + Math.max(3, bar).toFixed(1) + '%"></i></span>' : '') + '</div>' +
       '<div class="ch-body"><p class="ch-who">' + (isS ? '<a href="' + RU(w[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(RL(w[2])) + (ko() ? ' (개역개정)' : ' (NIV)') + '</a>' : esc(WN(W)) + ' <span>· ' + esc(w[2] ? CI(w[2]) : WW(W)) + '</span>') + '</p>' +
       '<p class="ch-say">' + esc(DSAY(a, j)) + '</p>' +
       (isS ? '' : '<p class="ch-tier"><b>' + esc(TRN(k)) + '.</b> ' + esc(WR(W)) + '</p>') + '</div></li>';
   });
-  html += '</ol></div><div class="df-side">';
+  html += '</ol>' + (fold && shown > 3 ? '<button type="button" class="btn dg-more" data-wmore="1" data-n="' + shown + '" aria-expanded="false">' + esc(tr("wMore", {n:shown})) + '</button>' : '') + '</div><div class="df-side">';
   var alt = DFv(a, "alt");
   if(alt && alt.length) html += '<h4 class="d-h">' + tr("dfAlt") + '</h4><ul class="df-alt">' + alt.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
   html += '<h4 class="d-h">' + tr("dfGrave") + '</h4><p class="df-grave">' + esc(DFv(a, "grave")) + '</p>';
   var mcd = DFv(a, "mcd");
   if(mcd) html += '<h4 class="d-h">' + tr("dfMcd") + '</h4><p class="df-mcd">' + tr("dfMcdText", {a:esc(mcd[0]), b:esc(mcd[1])}) + '</p>';
-  html += '<button type="button" class="btn" data-backroad="1">' + tr("back") + '</button></div></div>';
+  html += '<button type="button" class="btn" data-backroad="1">' + tr("back") + '</button></div></div></div>';
   el.innerHTML = html;
 }
-$("deathFile").addEventListener("click", function(ev){ if(ev.target.closest("[data-backroad]")) scrollToEl($("journey")); });
+$("deathFile").addEventListener("click", function(ev){
+  if(ev.target.closest("[data-backroad]")){ scrollToEl($("journey")); return; }
+  var gb = ev.target.closest("[data-guess]");
+  if(gb && state.ap){
+    WALK.guess[state.ap.id] = gb.getAttribute("data-guess"); walkSave(); renderDeath(state.ap);
+    var f = $("deathFile").querySelector(".dg-res") || $("dfH"); if(f && f.focus) f.focus({preventScroll:true});
+    return;
+  }
+  var mb = ev.target.closest("[data-wmore]");
+  if(mb){
+    var all = mb.getAttribute("aria-expanded") !== "true";
+    $("deathFile").querySelectorAll(".chain li.xtra").forEach(function(li){ li.hidden = !all; });
+    mb.setAttribute("aria-expanded", all ? "true" : "false");
+    mb.textContent = all ? tr("wLess") : tr("wMore", {n:mb.getAttribute("data-n")});
+  }
+});
 
 /* ================= DEATHS BOARD ================= */
 function buildBoard(){
@@ -2476,7 +2496,8 @@ function buildBoard(){
 }
 
 /* ================= WITNESS TIMELINE ================= */
-function wx(y){ return clamp((y - 30) / 420 * 100, 0, 100); }
+var WZ = 450;
+function wx(y){ return clamp((y - 30) / (WZ - 30) * 100, 0, 100); }
 function buildWitnesses(){
   var men = {};
   function note(id, a){ if(WIT[id]) (men[id] = men[id] || {})[a.id] = 1; }
@@ -2485,8 +2506,12 @@ function buildWitnesses(){
     if(a.dfile) a.dfile.wit.forEach(function(w){ note(w[0], a); });
   });
   var ids = Object.keys(WIT).filter(function(id){ return men[id]; }).sort(function(x, y){ return WIT[x].y - WIT[y].y; });
+  var TK = WZ > 300 ? [30,100,200,300,400] : [30,50,100,150,200];
+  var grid = TK.slice(1).map(function(y){ return '<i class="g" style="left:' + wx(y) + '%"></i>'; }).join("");
+  $("wtZoom").innerHTML = [[450, "wzAll"], [200, "wzZoom"]].map(function(o){ return '<button type="button" data-wz="' + o[0] + '" aria-pressed="' + (WZ === o[0] ? "true" : "false") + '">' + esc(tr(o[1])) + '</button>'; }).join("");
+  if(!$("wtZoom").__on){ $("wtZoom").__on = 1; $("wtZoom").addEventListener("click", function(ev){ var b = ev.target.closest("[data-wz]"); if(!b) return; WZ = +b.getAttribute("data-wz"); buildWitnesses(); }); }
   var html = '<div class="wt-row wt-head"><div class="wt-lab"></div><div class="wt-track">';
-  [30,100,200,300,400].forEach(function(y){ html += '<span class="tick" style="left:' + wx(y) + '%">' + tr("ad", {y:y}) + '</span>'; });
+  TK.forEach(function(y){ html += '<span class="tick" style="left:' + wx(y) + '%">' + tr("ad", {y:y}) + '</span>'; });
   html += '</div><div class="wt-aps wt-apsh">' + tr("apsh") + '</div></div>';
   TIERS.forEach(function(t){
     if(t.k === "scr") return;
@@ -2494,10 +2519,10 @@ function buildWitnesses(){
     if(!list.length) return;
     html += '<div class="wt-tier t-' + t.k + '"><p class="wt-th"><i></i>' + esc(TRN(t.k)) + ' <span>' + esc(TRS(t.k)) + '</span></p>';
     list.forEach(function(id){
-      var W = WIT[id], late = W.y > 450, ww = WW(W);
+      var W = WIT[id], late = W.y > WZ, ww = WW(W);
       var aps = AP.filter(function(b){ return men[id][b.id]; });
       html += '<div class="wt-row"><div class="wt-lab"><b>' + esc(WN(W)) + '</b><span>' + esc(witDate(W)) + (ww ? ' · ' + esc(ww) : '') + '</span></div>' +
-        '<div class="wt-track"><i class="g" style="left:' + wx(100) + '%"></i><i class="g" style="left:' + wx(200) + '%"></i><i class="g" style="left:' + wx(300) + '%"></i><i class="g" style="left:' + wx(400) + '%"></i>' +
+        '<div class="wt-track">' + grid +
         '<span class="wt-bar" style="width:' + wx(W.y) + '%"></span><span class="wt-dot' + (late ? ' late' : '') + '" style="left:' + wx(W.y) + '%" title="' + esc(WN(W) + ', ' + witDate(W)) + '"></span>' +
         (late ? '<span class="wt-lateLab">→ ' + esc(tr("ad", {y:W.y})) + '</span>' : '') + '</div>' +
         '<div class="wt-aps">' + aps.map(function(b){ return '<button type="button" class="wtap apc" data-ap="' + b.id + '" style="' + apColorStyle(b) + '" title="' + esc(tr("openRoad", {n:apName(b)})) + '"><i></i>' + esc(apShort(b)) + '</button>'; }).join("") + '</div></div>';
@@ -2936,16 +2961,22 @@ function ymInit(){
   ymRelabel(); ymScale(); ymPlay(false); ymSet(YMIN);
   if(window.ResizeObserver) new ResizeObserver(function(){ ymScale(); ymRender(); }).observe(YM.frame);
   ntBuild();
+  if(window.IntersectionObserver && !reduced){
+    var ymIO = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ ymIO.disconnect(); if(!YM.playing && YM.year <= YMIN + 0.01) ymPlay(true); } }, {threshold:0.6});
+    ymIO.observe(YM.frame);
+  }
   onLang.push(function(){ ymRelabel(); YM.side = ""; YM.cardHtml = ""; ymPlay(YM.playing); ymRender(); ntBuild(); });
 }
 
 /* ================= NEW TESTAMENT LIST ================= */
 function ntPlace(b){ return ko() ? (b.pk || PN(b.p)) : (b.pn || PN(b.p)); }
 function ntDate(b){ return ko() ? koDate(b.d) : b.d; }
+var NTF = "all";
 function ntBuild(){
-  var html = '<div class="nt-legend">' + ["self","inf","trad","unk"].map(function(k){ return '<span class="nb-' + k + '"><i></i>' + esc(NTBS[k][ko() ? 1 : 0]) + '</span>'; }).join("") + '</div><div class="ntlist">';
+  var cnt = {all:NT.length}; NT.forEach(function(b){ cnt[b.bs] = (cnt[b.bs] || 0) + 1; });
+  var html = '<div class="nt-filter" role="group" aria-label="' + esc(tr("ntFilterAria")) + '">' + ["all","self","inf","trad","unk"].map(function(k){ return '<button type="button" class="nb-' + k + '" data-ntf="' + k + '" aria-pressed="' + (NTF === k ? "true" : "false") + '">' + (k === "all" ? "" : "<i></i>") + esc(k === "all" ? tr("ntAll") : NTBS[k][ko() ? 1 : 0]) + ' <b>' + (cnt[k] || 0) + '</b></button>'; }).join("") + '</div><div class="ntlist">';
   NT.forEach(function(b){
-    html += '<article class="ntc nb-' + b.bs + '" data-ntc="' + b.id + '">' +
+    html += '<article class="ntc nb-' + b.bs + '" data-ntc="' + b.id + '"' + (NTF !== "all" && b.bs !== NTF ? " hidden" : "") + '>' +
       '<div class="ntc-top"><span class="ntc-b">' + esc(ko() ? b.k : b.b) + '</span><span class="ntc-d">' + esc(ntDate(b)) + '</span></div>' +
       '<p class="ntc-p">' + esc(ntPlace(b)) + '</p>' +
       '<p class="ntc-a">' + esc(ko() ? b.ak : b.au) + '</p>' +
@@ -2960,6 +2991,7 @@ function ntBuild(){
   if(!el.__on){
     el.__on = 1;
     el.addEventListener("click", function(ev){
+      var fb = ev.target.closest("[data-ntf]"); if(fb){ NTF = fb.getAttribute("data-ntf"); ntBuild(); var nb = $("ntList").querySelector('[data-ntf="' + NTF + '"]'); if(nb) nb.focus(); return; }
       var b = ev.target.closest("[data-ntmap]"); if(!b) return;
       var bk = NTY[b.getAttribute("data-ntmap")];
       ymPlay(false);
@@ -2976,6 +3008,8 @@ function ntBuild(){
 function selectStop(i, opts){
   var a = state.ap; if(!a) return;
   i = clamp(i, 0, a.stops.length - 1);
+  if(STORY.on && !STORY.auto) storyStop();
+  walkMark(a, i);
   var same = i === state.i && !(opts && opts.force);
   state.i = i;
   renderDetail();
@@ -3002,6 +3036,7 @@ function selectApostle(id, idx){
   if(firstPaint){
     firstPaint = false;
     state.i = clamp(i, 0, a.stops.length - 1);
+    walkMark(a, state.i);
     renderDetail(); paintRoad(false); paintMap(true);
     return;
   }
@@ -3057,7 +3092,7 @@ function ovApply(){
   var T2 = OVT[ko() ? "ko" : "en"];
   document.querySelectorAll("[data-ob]").forEach(function(el){
     var k = el.getAttribute("data-ob");
-    if(k === "chip") el.innerHTML = esc(T2.chip) + ' <b>' + ovTotal() + '</b>';
+    if(k === "chip"){ var wk = walkedTotal(); el.innerHTML = wk ? esc(tr("chipWalked")) + ' <b>' + wk + '</b> <span class="ob-of">/ ' + ovTotal() + '</span>' : esc(T2.chip) + ' <b>' + ovTotal() + '</b>'; }
     else if(T2[k] != null) el.innerHTML = T2[k];
   });
   var h = document.querySelector("h1");
@@ -3136,9 +3171,132 @@ function initOv(){
   setTimeout(gfStart, 60);
 }
 
+/* ================= READING: milestones walked, seals, story mode, guess before the case file ================= */
+var WALK = {seen:{}, guess:{}};
+(function(){ try { var s = JSON.parse(localStorage.getItem("apostles.walk") || "null"); if(s && typeof s === "object"){ WALK.seen = s.seen || {}; WALK.guess = s.guess || {}; } } catch(e){} })();
+function walkSave(){ try { localStorage.setItem("apostles.walk", JSON.stringify(WALK)); } catch(e){} }
+function seenHas(a, i){ return (WALK.seen[a.id] || "").charAt(i) === "1"; }
+function seenCount(a){ var s = (WALK.seen[a.id] || "").slice(0, a.stops.length), n = 0; for(var i = 0; i < s.length; i++) if(s.charAt(i) === "1") n++; return n; }
+function walkedTotal(){ return AP.reduce(function(n, a){ return n + seenCount(a); }, 0); }
+function sealed(a){ return seenCount(a) === a.stops.length; }
+function sealCount(){ return AP.filter(sealed).length; }
+function walkMark(a, i){
+  var s = WALK.seen[a.id] || "";
+  while(s.length < a.stops.length) s += "0";
+  if(s.charAt(i) === "1") return;
+  WALK.seen[a.id] = s.slice(0, i) + "1" + s.slice(i + 1);
+  walkSave();
+  var m = $("track").querySelector('.ms[data-i="' + i + '"]'); if(m) m.classList.add("seen");
+  var chip = document.querySelector('[data-ob="chip"]'); if(chip) ovApply();
+  if(sealed(a)){ sealPaint(); walkToast('<b>' + esc(tr("sealToast", {n:apName(a)})) + '</b> ' + esc(tr("sealCount", {s:sealCount()}))); }
+}
+function sealHtml(a){ return sealed(a) ? '<span class="seal" title="' + esc(tr("sealTitle")) + '"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M5 8.3l2.1 2.1 4-4.4"/></svg><span class="sr-only">' + esc(tr("sealTitle")) + '</span></span>' : ""; }
+function sealPaint(){
+  document.querySelectorAll("#picker .chip[data-ap]").forEach(function(c){
+    var a = BY[c.getAttribute("data-ap")], s = c.querySelector(".seal"); if(!a) return;
+    if(sealed(a) && !s){ var c1 = c.querySelector(".c1"); if(c1) c1.insertAdjacentHTML("afterend", sealHtml(a)); }
+    else if(!sealed(a) && s) s.remove();
+  });
+}
+var toastT = 0;
+function walkToast(h){ var t = $("walkToast"); if(!t) return; t.innerHTML = h; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 5200); }
+
+/* story mode: walk with him, one milestone at a time, with time to read each one */
+var STORY = {on:false, auto:false, t:0};
+function storyDwell(st){ var n = (T(st, "x") || "").split(/\s+/).length; return clamp(2200 + n * 240, 4500, 16000); }
+function storyPaint(){
+  var b = $("walkBtn"); if(!b) return;
+  b.setAttribute("aria-pressed", STORY.on ? "true" : "false");
+  b.querySelector("svg").innerHTML = STORY.on ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M8 5l11 7-11 7z"/>';
+  $("walkLab").textContent = tr(STORY.on ? "walkPause" : "walkBtn");
+}
+function storyBar(ms){
+  var bar = $("walkBar"), i = bar && bar.firstElementChild; if(!i) return;
+  bar.hidden = !ms || reduced;
+  i.style.transition = "none"; i.style.width = "0%";
+  if(!ms || reduced) return;
+  void i.offsetWidth;
+  i.style.transition = "width " + ms + "ms linear"; i.style.width = "100%";
+}
+function storyNext(){
+  clearTimeout(STORY.t);
+  var a = state.ap; if(!STORY.on || !a) return;
+  var ms = storyDwell(a.stops[state.i]);
+  storyBar(ms);
+  STORY.t = setTimeout(function(){
+    if(!STORY.on || state.ap !== a) return;
+    if(state.i >= a.stops.length - 1){ storyStop(); if(!sealed(a)) walkToast(esc(tr("walkEnd", {w:seenCount(a), n:a.stops.length}))); return; }
+    STORY.auto = true; selectStop(state.i + 1); STORY.auto = false;
+    storyNext();
+  }, ms);
+}
+function storyStart(){
+  var a = state.ap; if(!a) return;
+  STORY.on = true; storyPaint();
+  STORY.auto = true;
+  if(state.i >= a.stops.length - 1) selectStop(0); else walkMark(a, state.i);
+  STORY.auto = false;
+  storyNext();
+}
+function storyStop(){ STORY.on = false; clearTimeout(STORY.t); storyPaint(); storyBar(0); }
+
+/* guess first: when was his death first written down? (answers come from the earliest witness in the data) */
+var FIRSTERA = [["bible","In the New Testament itself","신약 성경 안에서"],["early","Before AD 150","주후 150년 이전"],["mid","AD 150–300","주후 150–300년"],["late","After AD 300","주후 300년 이후"]];
+function firstEra(a){ var f = FIRST[a.id]; if(!f) return null; if(f.indexOf("scr:") === 0) return "bible"; var W = WIT[f]; if(!W) return null; return W.y < 150 ? "early" : W.y <= 300 ? "mid" : "late"; }
+function eraName(k){ for(var i = 0; i < FIRSTERA.length; i++) if(FIRSTERA[i][0] === k) return FIRSTERA[i][ko() ? 2 : 1]; return k; }
+function guessHtml(a){
+  return '<div class="df-guess"><p class="dg-q" id="dgQ">' + esc(tr("dgQ", {n:apName(a)})) + '</p><p class="dg-sub">' + esc(tr("dgSub")) + '</p>' +
+    '<div class="dg-opts" role="group" aria-labelledby="dgQ">' + FIRSTERA.map(function(o){ return '<button type="button" class="dg-o" data-guess="' + o[0] + '">' + esc(o[ko() ? 2 : 1]) + '</button>'; }).join("") + '</div>' +
+    '<button type="button" class="dg-skip" data-guess="skip">' + esc(tr("dgSkip")) + '</button></div>';
+}
+function guessResult(a, g){
+  var ok = g === firstEra(a);
+  return '<p class="dg-res' + (ok ? ' ok' : '') + '" tabindex="-1"><b>' + esc(tr(ok ? "dgRight" : "dgWrong")) + '</b> ' + esc(tr("dgYour", {g:eraName(g)})) + ' ' + esc(tr("dgFirst", {f:firstText(a)})) + '</p>';
+}
+/* plain words for the five verdict levels (same scale as the note "How the verdicts are weighed") */
+var LVT = {5:["Scripture itself records it.","성경이 직접 기록합니다."],
+  4:["Several independent witnesses report it within living memory.","여러 독립된 증인이 생존자들의 기억이 남아 있던 시기에 전합니다."],
+  3:["An early tradition tells it consistently.","이른 전승이 일관되게 전합니다."],
+  2:["Early sources disagree.","이른 자료끼리 서로 엇갈립니다."],
+  1:["Only late legends survive.","후대의 전설만 남아 있습니다."]};
+
+(function(){
+  var en = {walkBtn:"Walk with him", walkPause:"Pause", walkEnd:"End of the road. You walked {w} of {n} milestones.", chipWalked:"Walked",
+    sealTitle:"Whole road walked", sealToast:"You walked the whole road of {n}.", sealCount:"Seals: {s} of 14.",
+    dgQ:"Guess first: when was the death of {n} first written down?", dgSub:"Pick one, and the case file opens.", dgSkip:"Skip and open the file",
+    dgRight:"Right.", dgWrong:"Not quite.", dgYour:"You guessed: {g}.", dgFirst:"The earliest account is {f}.",
+    wMore:"Show all {n} witnesses", wLess:"Show only the earliest three", wzAll:"AD 30–450", wzZoom:"Zoom in: AD 30–200",
+    ntAll:"All books", ntFilterAria:"Show books by how we know where they were written", walkAria:"Walk his road milestone by milestone"};
+  var k = {walkBtn:"함께 걷기", walkPause:"멈추기", walkEnd:"길의 끝입니다. 이정표 {n}개 중 {w}개를 걸었습니다.", chipWalked:"걸은 이정표",
+    sealTitle:"길을 끝까지 걸음", sealToast:"{n}의 길을 끝까지 걸었습니다.", sealCount:"인장 {s} / 14.",
+    dgQ:"먼저 맞혀 보세요: {n}의 죽음은 언제 처음 기록되었을까요?", dgSub:"하나를 고르면 사건 파일이 열립니다.", dgSkip:"건너뛰고 파일 열기",
+    dgRight:"맞았습니다.", dgWrong:"아쉽네요.", dgYour:"당신의 추측: {g}.", dgFirst:"가장 이른 기록은 {f}입니다.",
+    wMore:"증인 {n}명 모두 보기", wLess:"가장 이른 세 증인만 보기", wzAll:"주후 30–450년", wzZoom:"확대: 주후 30–200년",
+    ntAll:"모든 책", ntFilterAria:"기록 장소를 아는 방법에 따라 책 보기", walkAria:"이정표를 하나씩 따라 그의 길 걷기",
+    resetTxt:"걸은 이정표와 인장, 추측은 이 브라우저에만 저장됩니다.", resetBtn:"처음부터 다시"};
+  for(var x in en) EN[x] = en[x];
+  for(var y in k) KO.ui[y] = k[y];
+})();
+
+function initReading(){
+  var b = $("walkBtn");
+  b.addEventListener("click", function(){ if(STORY.on) storyStop(); else storyStart(); });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden && STORY.on) storyStop(); });
+  if(window.IntersectionObserver) new IntersectionObserver(function(en){ if(!en[0].isIntersecting && STORY.on) storyStop(); }).observe($("journey"));
+  $("walkReset").addEventListener("click", function(){
+    storyStop(); WALK = {seen:{}, guess:{}}; walkSave();
+    if(state.ap){ buildRoad(state.ap); paintRoad(false); renderDeath(state.ap); }
+    sealPaint(); ovApply(); walkToast(esc(ko() ? "처음부터 다시 시작합니다." : "Starting over."));
+  });
+  function labels(){ storyPaint(); b.setAttribute("title", tr("walkAria")); }
+  labels(); sealPaint();
+  onLang.push(labels); onLang.push(sealPaint);
+}
+
 /* boot */
 initLang();
 initOv();
+initReading();
 buildPicker();
 buildOverview();
 buildBoard();

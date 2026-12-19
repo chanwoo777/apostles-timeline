@@ -726,3 +726,9 @@ svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nt-filter i{width:10px;height:10px;border-radius:2px;background:var(--bc)}
 .nt-filter b{font-weight:500;opacity:.72;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.walk-toast,.walk-bar i,.dg-o{transition:none !important}}
+
+/* ---- History round (2026-12-20): emperor line on the year map ---- */
+.ym-emp{margin:8px 0 0;display:table;max-width:100%;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--rule);font:500 10.5px/1.35 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:600px){.ym-emp .ye-y{display:none}}
+:root:root[data-lang="ko"] .ym-emp{font-size:12.5px;letter-spacing:.03em}
+.ym-emp:empty{display:none}

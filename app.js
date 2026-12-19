@@ -532,7 +532,7 @@ var AP = [
   {d:"AD 57–59", y:58, t:"Two years in prison at Caesarea", p:"caesarea", ph:"mission",
    x:"Moved to Caesarea under heavy guard to escape a murder plot, Paul made his defense before the governors Felix and Festus and King Agrippa. When Festus suggested a trial in Jerusalem, Paul used his right as a Roman citizen: “I appeal to Caesar!”", r:["Acts 23:12–26:32"]},
   {d:"AD 59–60", y:59.8, t:"Shipwrecked on Malta", p:"malta", via:["sidon","myra","fairhavens"], ph:"mission",
-   x:"Sailing for Rome as a prisoner, Paul’s ship was caught in a violent storm for two weeks. An angel promised that everyone on board would live, and all 276 reached shore when the ship broke apart off Malta. There Paul shook off a viper unharmed and healed the sick.", r:["Acts 27:1–28:10"]},
+   x:"Sailing for Rome as a prisoner, Paul’s ship was caught in a violent storm for two weeks. An angel promised that everyone on board would live, and all 276 reached shore when the ship broke apart off Malta. There Paul shook off a viper unharmed and healed the sick. Ancient ships avoided the open sea from mid-September to March: Luke notes that sailing had already become dangerous because it was after the Day of Atonement, and that the ship was carrying grain from Alexandria to Rome.", r:["Acts 27:1–28:10"]},
   {d:"AD 60–62", y:61, t:"Preaching in Rome, in chains", p:"rome", via:["syracuse","rhegium","puteoli"], ph:"mission",
    x:"For two years Paul lived in Rome under guard in his own rented house and welcomed all who came. He proclaimed the kingdom of God and taught about the Lord Jesus Christ with all boldness and without hindrance. Ephesians, Philippians, Colossians and Philemon are usually dated to this imprisonment.", r:["Acts 28:11-31","Philippians 1:12-14"]},
   {d:"c. AD 62–66", y:63.5, t:"Released to travel again?", p:"nicopolis", via:["fairhavens"], ph:"mission",
@@ -603,6 +603,14 @@ var WIT = {
   golden:{n:"The Golden Legend", w:"Jacobus de Voragine", y:1265, k:"leg", r:"A medieval collection of saints’ lives."},
   nikephoros:{n:"Nikephoros Kallistos", w:"Church History", y:1320, k:"leg", r:"A Byzantine historian writing thirteen centuries later."},
   gallio:{n:"Gallio inscription", w:"Delphi, Greece", y:52, k:"arch", r:"A letter of Emperor Claudius naming Gallio proconsul of Achaia. It dates Paul’s stay in Corinth to about AD 51–52."},
+  pilatestone:{n:"Pilate Stone", w:"Caesarea, found in 1961", y:31, d:"AD 26–36", dk:"주후 26–36년", k:"arch", r:"A building stone from a shrine to Emperor Tiberius that names “Pontius Pilate, prefect of Judea.” It is the only inscription from his own lifetime that names him."},
+  caiaphas:{n:"Caiaphas ossuary", w:"Jerusalem, found in 1990", y:40, d:"1st century AD", dk:"주후 1세기", k:"arch", r:"A carved limestone bone box from a family tomb south of the Old City, inscribed “Joseph son of Caiaphas.” Most scholars think it held the high priest’s bones; a few doubt the match."},
+  templewarn:{n:"Temple warning inscription", w:"Jerusalem, found in 1871 and 1935", y:30, d:"before AD 70", dk:"주후 70년 이전", k:"arch", r:"Stone notices in Greek from the barrier around Herod’s temple, warning foreigners that anyone caught inside would have himself to blame for his death. Josephus describes them."},
+  politarch:{n:"Politarch inscriptions", w:"Thessalonica; one is in the British Museum", y:50, d:"2nd century BC – 2nd century AD", dk:"주전 2세기 – 주후 2세기", k:"arch", r:"Dozens of inscriptions from Macedonia, many of them from Thessalonica, call the city’s rulers “politarchs,” the same rare word Luke uses. Some date from the first century AD."},
+  sergius:{n:"Sergius Paullus inscription", w:"Rome", y:47, d:"AD 41–54", dk:"주후 41–54년", k:"arch", r:"An inscription from the reign of Claudius lists a Lucius Sergius Paullus among the curators of the banks of the Tiber. Whether he is the proconsul of Acts is debated."},
+  erastus:{n:"Erastus inscription", w:"Corinth, found in 1929", y:55, d:"c. AD 50s", dk:"주후 50년대경", k:"arch", r:"A paving stone near the theater says Erastus laid the pavement at his own expense in return for his office of aedile. Its excavators dated it to the mid-first century; some scholars date it later or doubt that he is Paul’s Erastus."},
+  salutaris:{n:"Salutaris inscription", w:"Theater of Ephesus", y:104, k:"arch", r:"A long inscription of AD 104 arranging for silver images of Artemis to be carried in procession from her temple into the theater, the city’s own record of the devotion described in Acts 19."},
+  pliny:{n:"Pliny the Elder", w:"Natural History", y:77, k:"hist", r:"Roman writer and admiral, not a Christian. He died in the eruption of Vesuvius in AD 79."},
   takht:{n:"Takht-i-Bahi inscription", w:"near Mardan, Pakistan", y:46, k:"arch", r:"A dated stone naming the Indo-Parthian king Gondophares, the “Gudnaphar” of the Acts of Thomas."},
   vatican:{n:"Vatican excavations", w:"beneath St Peter’s Basilica, 1939–1949", y:160, k:"arch", r:"A small shrine of about AD 160 stands over a poor first-century grave in a pagan cemetery, surrounded by graffiti calling on Peter."},
   ostian:{n:"Tomb of Paul", w:"St Paul Outside the Walls, Rome", y:390, k:"arch", r:"A fourth-century sarcophagus marked PAULO APOSTOLO MART. Bone fragments inside were carbon-dated to the first or second century (announced 2009)."},
@@ -626,10 +634,21 @@ var H_FIRE = {s:"h", d:"July AD 64", t:"Rome burns, and Nero blames the Christia
   wit:[["tacitus","Nero fastened the guilt on the people called Christians, and an immense multitude was convicted.","Annals 15.44"],
        ["suetonius","Punishment was inflicted on the Christians, followers of a new superstition.","Nero 16.2"],
        ["clement","A great multitude of the elect suffered many outrages and tortures, and became a noble example among us.","1 Clement 6.1"]]};
+var H_PILATE = {s:"h", d:"AD 30", t:"Crucified under Pontius Pilate", ev:"jerusalem", ph:"cross",
+  x:"Roman writers confirm the Gospels’ setting. Tacitus, no friend of Christians, says Christ was executed in the reign of Tiberius by the governor Pontius Pilate. A stone found at Caesarea in 1961 names “Pontius Pilate, prefect of Judea.” Josephus says Pilate governed Judea for ten years before he was recalled to Rome around AD 36–37.", r:["Luke 3:1","John 19:16"],
+  wit:[["tacitus","Christ, from whom the name Christian comes, was executed in the reign of Tiberius by the governor Pontius Pilate.","Annals 15.44"],
+       ["pilatestone","[Pon]tius Pilatus, [prae]fectus Iuda[ea]e: Pontius Pilate, prefect of Judea.",""],
+       ["josephus","Pilate, after ten years in Judea, was sent to Rome to answer to the emperor.","Antiquities 18.89"]]};
+var H_PRIESTS = {s:"h", d:"c. AD 31", t:"The high priests Annas and Caiaphas", ev:"jerusalem", ph:"jerusalem",
+  x:"When Peter and John were put on trial after healing the lame man, “Annas the high priest was there, and so were Caiaphas, John, Alexander and others of the high priest’s family.” Josephus names Joseph called Caiaphas as high priest from about AD 18 to 36, and says old Ananus (Annas) was the most fortunate man of his day, because five of his sons became high priest. One of them, Ananus the younger, later had James the Lord’s brother stoned. A bone box found in Jerusalem in 1990 is inscribed “Joseph son of Caiaphas.”", r:["Acts 4:5-7","John 18:13"],
+  wit:[["josephus","Joseph, who was called Caiaphas, was made high priest. Ananus had five sons, and every one of them served as high priest.","Antiquities 18.35; 20.198"],
+       ["caiaphas","Yehosef bar Qayafa: Joseph son of Caiaphas.",""]]};
 function H(base, more){ var o = {}, k; for(k in base) o[k] = base[k]; for(k in more) o[k] = more[k]; return o; }
 
 var ADD = {
  peter:[
+  H(H_PILATE, {y:30.12}),
+  H(H_PRIESTS, {y:31.05}),
   {s:"t", d:"c. AD 40s–50s", y:50.5, t:"Among the scattered Jews of Asia Minor", p:"pontus", ph:"mission",
    x:"Origen, as quoted by Eusebius, says Peter preached to the Jews of the dispersion in Pontus, Galatia, Bithynia, Cappadocia and Asia, the same provinces he later addressed in his first letter.", r:["1 Peter 1:1"],
    wit:[["origen","Peter seems to have preached to the Jews of the dispersion in Pontus, Galatia, Bithynia, Cappadocia and Asia.","Eusebius, Church History 3.1.2"]]},
@@ -650,6 +669,39 @@ var ADD = {
    wit:[["actspeter","Peter met the Lord entering Rome and asked, “Lord, where are you going?”","Acts of Peter 35"]]}
  ],
  paul:[
+  {s:"h", d:"before AD 40", y:36.5, t:"The governor under King Aretas", ev:"damascus", ph:"call",
+   x:"Paul himself remembers that “in Damascus the governor under King Aretas had the city of the Damascenes guarded in order to arrest me.” Aretas IV ruled the Nabataean kingdom from Petra. Josephus tells how, around AD 36, Aretas destroyed the army of Herod Antipas, who had divorced Aretas’s daughter to marry Herodias. Aretas died in AD 40, so Paul’s escape in the basket happened before then.", r:["2 Corinthians 11:32-33","Galatians 1:17"],
+   wit:[["josephus","Aretas, king of Petra, went to war with Herod and destroyed his whole army.","Antiquities 18.109–115"]]},
+  {s:"h", d:"AD 46–47", y:46.1, t:"The proconsul Sergius Paulus", ev:"paphos", ph:"mission",
+   x:"Luke calls Sergius Paulus “the proconsul,” the correct title for the governor of Cyprus, which the Senate governed. An inscription from the reign of Claudius names a Lucius Sergius Paullus among the curators of the Tiber in Rome, and other inscriptions suggest his family had ties to Pisidian Antioch, the very city Paul went to next. Whether these are the same man is still debated.", r:["Acts 13:6-12"],
+   wit:[["sergius","Lucius Sergius Paullus is listed among the curators of the banks and channel of the Tiber.",""]]},
+  {s:"h", d:"AD 50", y:50.4, t:"Before the city officials of Thessalonica", ev:"thessalonica", ph:"mission",
+   x:"In Thessalonica a mob dragged Jason and some other believers “before the city officials,” shouting that these men “have caused trouble all over the world.” Luke’s Greek word for the officials, politarchs, is rare in ancient writing. Inscriptions from Thessalonica use exactly that title for the city’s rulers, including one from a Roman arch, the Vardar Gate, now in the British Museum.", r:["Acts 17:1-9"],
+   wit:[["politarch","The inscriptions list the city’s politarchs by name.",""]]},
+  {s:"h", d:"c. AD 55", y:55.5, t:"“Great is Artemis of the Ephesians!”", ev:"ephesus", ph:"mission",
+   x:"A silversmith named Demetrius, who made silver shrines of Artemis, stirred up the craftsmen, and the city rushed into the theater, shouting “Great is Artemis of the Ephesians!” for about two hours. The temple of Artemis at Ephesus was one of the Seven Wonders of the World, and the great theater, which seated about 24,000, still stands. An inscription of AD 104 arranges for silver images of Artemis to be carried in procession from her temple into this theater.", r:["Acts 19:23-41"],
+   wit:[["pliny","The temple of Diana at Ephesus, built over 120 years by all of Asia, is truly a wonder.","Natural History 36.95"],
+        ["salutaris","Silver images of Artemis are to be carried from the temple into the theater on assembly and festival days.",""]]},
+  {s:"h", d:"AD 57", y:56.9, t:"Erastus, the city’s director of public works", ev:"corinth", ph:"mission",
+   x:"Writing to Rome from Corinth, Paul passes on greetings from “Erastus, who is the city’s director of public works.” In 1929 excavators at Corinth found a paving stone near the theater saying that Erastus laid the pavement at his own expense in return for his office of aedile, the city magistrate in charge of streets and public buildings. Many think he is Paul’s friend; others date the stone later or think it names another man.", r:["Romans 16:23","Acts 19:22","2 Timothy 4:20"],
+   wit:[["erastus","Erastus, in return for his aedileship, laid this pavement at his own expense.",""]]},
+  {s:"h", d:"AD 57", y:57.41, t:"The warning on the temple barrier", ev:"jerusalem", ph:"jerusalem",
+   x:"The riot began when Paul was accused of bringing Trophimus, a Gentile from Ephesus, into the temple. A stone barrier kept Gentiles out of the inner courts, and notices on it warned them of death. A complete notice was found in 1871 and a broken one in 1935. Josephus describes the same warnings, in Greek and Latin.", r:["Acts 21:27-30","Ephesians 2:14"],
+   wit:[["templewarn","No foreigner may enter within the barrier and enclosure around the temple. Whoever is caught will have himself to blame for the death that follows.",""],
+        ["josephus","On the barrier stood pillars giving the law of purity in Greek and Latin: no foreigner should enter the holy place.","Jewish War 5.193–194"]]},
+  {s:"h", d:"AD 57", y:57.43, t:"“Aren’t you the Egyptian?”", ev:"jerusalem", ph:"jerusalem",
+   x:"The Roman commander who rescued Paul first took him for a wanted rebel: “Aren’t you the Egyptian who started a revolt and led four thousand terrorists out into the wilderness some time ago?” Josephus tells of this Egyptian false prophet, who gathered a crowd on the Mount of Olives under Governor Felix, promising that Jerusalem’s walls would fall at his command. Felix’s soldiers scattered them, and the Egyptian escaped.", r:["Acts 21:37-39"],
+   wit:[["josephus","An Egyptian false prophet led a crowd to the Mount of Olives. Felix attacked, and the Egyptian himself escaped.","Jewish War 2.261–263; Antiquities 20.169–172"]]},
+  {s:"h", d:"AD 57", y:57.5, t:"The high priest Ananias and a divided council", ev:"jerusalem", ph:"jerusalem",
+   x:"Before the Sanhedrin, the high priest Ananias ordered Paul struck on the mouth, and Paul answered, “God will strike you, you whitewashed wall!” Then, seeing that some members were Sadducees and others Pharisees, Paul cried out that he was on trial for the hope of the resurrection, and the council split. Josephus confirms both details: the Sadducees taught that the soul dies with the body, and Ananias, a greedy man whose servants seized the priests’ tithes, was killed by rebels when the war began in AD 66.", r:["Acts 23:1-10"],
+   wit:[["josephus","The Sadducees say that souls perish with the body. Ananias’s servants took the priests’ tithes by force, and when the war began the rebels killed him.","Antiquities 18.16; 20.205–207; Jewish War 2.441"]]},
+  {s:"h", d:"AD 57–59", y:57.8, t:"Governor Felix and Drusilla", ev:"caesarea", ph:"mission",
+   x:"At Caesarea, Governor Felix and his wife Drusilla, who was Jewish, sent for Paul to hear him speak about faith in Christ Jesus. When Paul talked about righteousness, self-control and the judgment to come, Felix was afraid and sent him away. Hoping for a bribe, he kept Paul in prison for two years. Josephus says Felix had persuaded Drusilla, the sister of King Agrippa II, to leave her husband for him. Tacitus wrote that Felix used the power of a king with the mind of a slave.", r:["Acts 24:22-27"],
+   wit:[["josephus","Felix persuaded Drusilla, the sister of Agrippa, to leave her husband and marry him.","Antiquities 20.141–143"],
+        ["tacitus","Antonius Felix, indulging in every kind of cruelty and lust, used the power of a king with the mind of a slave.","Histories 5.9"]]},
+  {s:"h", d:"AD 59–60", y:59.5, t:"Festus, King Agrippa and Bernice", ev:"caesarea", ph:"mission",
+   x:"When Porcius Festus replaced Felix, Paul appealed to Caesar. A few days later King Agrippa II and his sister Bernice came to Caesarea, and Paul told them his story. Agrippa answered, “Do you think that in such a short time you can persuade me to be a Christian?” Josephus confirms that Nero sent Festus to succeed Felix, and says Festus died in office; in the gap before the next governor, James the Lord’s brother was killed in AD 62. Festus’s arrival is one of the anchors for dating Paul’s life.", r:["Acts 25:1-12","Acts 25:13-26:32"],
+   wit:[["josephus","Nero sent Porcius Festus to succeed Felix. When Festus died, Ananus seized the moment to convene the Sanhedrin.","Antiquities 20.182, 197–200"]]},
   {s:"h", d:"c. AD 45–48", y:45.5, t:"Famine in Judea", ev:"jerusalem", ph:"mission",
    x:"Josephus describes a severe famine in Judea under Emperor Claudius, when Queen Helena of Adiabene bought grain in Egypt for the starving people of Jerusalem. Acts says the prophet Agabus foretold this famine, and the believers at Antioch sent relief to Judea by Barnabas and Saul.", r:["Acts 11:27-30"],
    wit:[["josephus","A great famine struck Judea, and Queen Helena sent to Alexandria to buy grain for the people.","Antiquities 20.51–53, 101"]]},
@@ -671,6 +723,8 @@ var ADD = {
    wit:[["clemalex","The man who brought James to trial confessed that he too was a Christian, and both were led away together.","Hypotyposes 7; Eusebius, Church History 2.9"]]}
  ],
  john:[
+  H(H_PILATE, {y:30.16}),
+  H(H_PRIESTS, {y:31.05}),
   {s:"t", d:"c. AD 66–70", y:67, t:"Settling in Ephesus", p:"ephesus", ph:"mission",
    x:"Origen, quoted by Eusebius, says John was allotted the province of Asia and lived and died at Ephesus. Irenaeus, who grew up in Asia, says the church at Ephesus was founded by Paul and then had John living among them.",
    wit:[["origen","John was allotted Asia, where he lived and died at Ephesus.","Eusebius, Church History 3.1.1"],
@@ -1106,7 +1160,7 @@ var CITE = [
   ["Lists of the apostles","사도 목록"],["St Paul Outside the Walls","성 밖 성 바울 대성당"],["Vatican necropolis","바티칸 지하 묘지"],["Excavations, 1950s–2011","발굴, 1950년대–2011년"],
   ["Delphi inscription","델포이 비문"],["Rainer fragment","라이너 단편"],["On the Twelve","『열두 사도에 관하여』"],["Golden Legend","『황금 전설』"],["Acts of Peter","『베드로행전』"],
   ["Acts of Thomas","『도마행전』"],["Acts of Philip","『빌립행전』"],["Acts of John","『요한행전』"],["Acts of Andrew","『안드레행전』"],["Acts of Paul","『바울행전』"],["Jewish War","『유대 전쟁사』"],["Antiquities","『유대 고대사』"],["Hypotyposes","『개요』"],["Paedagogus","『교육자』"],
-  ["Stromata","『스트로마타』"],["Scorpiace","『전갈 해독제』"],["Prescription","『이단 논박 규정』"],["1 Clement","『클레멘트1서』"],["Annals","『연대기』"],["Takht-i-Bahi, AD 46","탁티바히, 주후 46년"],
+  ["Stromata","『스트로마타』"],["Scorpiace","『전갈 해독제』"],["Prescription","『이단 논박 규정』"],["1 Clement","『클레멘트1서』"],["Annals","『연대기』"],["Natural History","『박물지』"],["Histories","『역사』"],["Takht-i-Bahi, AD 46","탁티바히, 주후 46년"],
   ["lines 38–39","38–39행"],["Eusebius","유세비우스"],["Irenaeus","이레니우스"],["Clement","클레멘트"],["Rufinus","루피누스"],["Socrates","소크라테스"]];
 function koCite(s){
   if(!s) return s;
@@ -1137,6 +1191,12 @@ KO.G = {
     x:"스데반이 돌에 맞아 죽은 뒤 예루살렘 교회에 큰 박해가 일어나, 사도 외에는 다 유대와 사마리아 모든 땅으로 흩어졌습니다. 흩어진 사람들은 두루 다니며 말씀을 전했고, 사도들은 성에 남았습니다."}
 };
 KO.C = {
+  "Crucified under Pontius Pilate":{t:"본디오 빌라도에게 십자가에 못 박히시다",
+   x:"로마의 기록들은 복음서의 배경을 확인해 줍니다. 그리스도인에게 호의적이지 않았던 타키투스는 그리스도가 티베리우스 황제 때 총독 본디오 빌라도에게 처형되었다고 씁니다. 1961년 가이사랴에서 발견된 돌에는 “유대 총독 본디오 빌라도”라는 이름이 새겨져 있습니다. 요세푸스는 빌라도가 십 년 동안 유대를 다스리다가 주후 36–37년경 로마로 소환되었다고 기록합니다.",
+   w:["그리스도인이라는 이름의 기원인 그리스도는 티베리우스 황제 때 총독 본디오 빌라도에게 처형되었다.","[본]디오 빌라도, 유대 [총]독.","빌라도는 유대에서 십 년을 보낸 뒤 황제 앞에서 해명하도록 로마로 보내졌다."]},
+  "The high priests Annas and Caiaphas":{t:"대제사장 안나스와 가야바",
+   x:"걷지 못하던 사람을 고친 뒤 베드로와 요한이 심문을 받을 때, 대제사장 안나스와 가야바와 요한과 알렉산더와 대제사장의 문중이 다 그 자리에 있었습니다. 요세푸스는 가야바라 불린 요셉이 주후 18년경부터 36년까지 대제사장이었다고 기록하고, 늙은 안나스(아나누스)는 다섯 아들이 모두 대제사장이 되어 당대에 가장 복 받은 사람이었다고 말합니다. 그 아들 가운데 하나인 젊은 아나누스가 훗날 주의 형제 야고보를 돌로 쳐 죽였습니다. 1990년 예루살렘에서 발견된 유골함에는 “가야바의 아들 요셉”이라고 새겨져 있습니다.",
+   w:["가야바라 불린 요셉이 대제사장이 되었다. 아나누스에게는 다섯 아들이 있었는데, 모두 대제사장직을 맡았다.","예호세프 바르 카야파: 가야바의 아들 요셉."]},
   "James the Lord’s brother is stoned":{t:"주의 형제 야고보가 돌에 맞다",
     x:"예루살렘에서 대제사장 아나누스는 두 로마 총독이 바뀌는 틈을 타서 “그리스도라 불린 예수의 형제, 야고보라는 사람”과 몇 사람을 산헤드린 앞에 세우고 돌로 쳐 죽였습니다. 야고보는 약 20년 동안 예루살렘 교회를 이끌어 왔습니다.",
     w:["아나누스는 산헤드린을 소집하여 그리스도라 불린 예수의 형제 야고보를 세우고 돌로 쳐 죽이게 했다.",
@@ -1532,6 +1592,36 @@ KO.ap.paul = {name:"바울", sub:"다소 사람 사울", aka:"다소의 사울, 
    x:"예루살렘의 제자들은 그를 두려워했으나 바나바가 그를 사도들에게 데려갔습니다. 바울은 베드로와 함께 보름 동안 머물며 주의 형제 야고보도 만났습니다. 헬라파 유대인들이 그를 죽이려 하자 형제들이 그를 고향 다소로 보냈습니다."},
   "Teaching at Antioch":{t:"안디옥에서 가르치다",
    x:"바나바는 사울을 찾으러 다소에 가서 그를 안디옥으로 데려왔고, 둘은 일 년 동안 큰 무리를 가르쳤습니다. “제자들이 안디옥에서 비로소 그리스도인이라 일컬음을 받게 되었더라.” 그들은 함께 예루살렘에 기근 구제 헌금도 전달했습니다."},
+  "The governor under King Aretas":{t:"아레다 왕의 고관",
+   x:"바울은 다메섹에서 아레다 왕의 고관이 자기를 잡으려고 성을 지켰다고 직접 회상합니다. 아레다 4세는 페트라를 수도로 나바테아 왕국을 다스렸습니다. 요세푸스는 주후 36년경 아레다가 헤롯 안디바의 군대를 무찔렀다고 기록하는데, 헤롯이 헤로디아와 결혼하려고 아레다의 딸을 버렸기 때문이었습니다. 아레다는 주후 40년에 죽었으므로, 바울이 광주리를 타고 탈출한 일은 그 전에 있었습니다.",
+   w:["페트라의 왕 아레다가 헤롯과 전쟁을 벌여 그의 군대를 모두 무찔렀다."]},
+  "The proconsul Sergius Paulus":{t:"총독 서기오 바울",
+   x:"누가는 서기오 바울을 ‘총독’(프로콘술)이라 부르는데, 원로원이 다스리던 구브로의 통치자에게 맞는 정확한 칭호입니다. 클라우디우스 시대의 한 비문에는 루키우스 세르기우스 파울루스가 로마의 티베르 강 관리관 가운데 하나로 나오고, 다른 비문들은 그의 집안이 바울이 다음에 찾아간 비시디아 안디옥과 연고가 있었음을 보여 줍니다. 이들이 같은 사람인지는 아직 논란이 있습니다.",
+   w:["루키우스 세르기우스 파울루스가 티베르 강의 둑과 물길을 관리하는 관리관 명단에 올라 있다."]},
+  "Before the city officials of Thessalonica":{t:"데살로니가의 읍장들 앞에서",
+   x:"데살로니가에서 폭도들은 야손과 몇 형제를 읍장들 앞으로 끌고 가서, 천하를 어지럽게 하던 이 사람들이 여기도 왔다고 소리쳤습니다. 누가가 ‘읍장’이라고 쓴 헬라어 폴리타르크는 고대 문헌에 드문 말입니다. 데살로니가에서 나온 비문들은 바로 이 칭호로 도시의 관리들을 부르는데, 그중에는 지금 대영박물관에 있는 로마 시대 개선문(바르다르 문)의 비문도 있습니다.",
+   w:["비문들은 도시의 폴리타르크들의 이름을 차례로 적는다."]},
+  "“Great is Artemis of the Ephesians!”":{t:"“크다 에베소 사람의 아데미여”",
+   x:"은으로 아데미의 신상 모형을 만들던 은장색 데메드리오가 직공들을 선동하자, 온 시내가 연극장으로 몰려가 두 시간 동안 “크다 에베소 사람의 아데미여” 하고 외쳤습니다. 에베소의 아데미 신전은 세계 7대 불가사의 가운데 하나였고, 약 2만 4천 명이 앉던 큰 극장은 지금도 남아 있습니다. 주후 104년의 한 비문은 아데미의 은상들을 신전에서 바로 이 극장까지 행렬로 옮기도록 정합니다.",
+   w:["아시아 전체가 120년에 걸쳐 지은 에베소의 디아나(아데미) 신전은 참으로 경탄할 만하다.","민회와 축제가 열리는 날마다 아데미의 은상들을 신전에서 극장으로 옮겨야 한다."]},
+  "Erastus, the city’s director of public works":{t:"이 성의 재무관 에라스도",
+   x:"고린도에서 로마에 편지하며 바울은 “이 성의 재무관 에라스도”의 문안을 전합니다. 1929년 고린도의 발굴자들은 극장 근처에서, 에라스도가 조영관(아이딜리스) 직을 받은 보답으로 자기 비용을 들여 길을 포장했다고 새긴 포장석을 찾아냈습니다. 조영관은 거리와 공공건물을 맡은 도시의 관리였습니다. 많은 학자가 그를 바울의 동역자로 보지만, 돌의 연대를 더 늦게 보거나 다른 사람으로 보는 학자도 있습니다.",
+   w:["에라스도가 조영관 직의 보답으로 자기 비용을 들여 이 길을 포장했다."]},
+  "The warning on the temple barrier":{t:"성전 난간의 경고문",
+   x:"소동은 바울이 에베소 사람 드로비모, 곧 이방인을 성전에 데리고 들어갔다는 고발에서 시작되었습니다. 성전 안뜰은 돌 난간으로 이방인의 출입을 막았고, 난간에 붙은 경고문은 들어오는 이방인에게 죽음을 경고했습니다. 1871년 온전한 경고문 하나가, 1935년 깨진 경고문 하나가 발견되었습니다. 요세푸스도 헬라어와 라틴어로 쓰인 같은 경고문을 묘사합니다.",
+   w:["어떤 이방인도 성전 둘레의 난간과 담 안으로 들어오지 못한다. 잡히는 자는 그로 인해 닥치는 죽음을 스스로 책임져야 한다.","난간 위에는 정결법을 헬라어와 라틴어로 적은 기둥들이 서 있었다. 이방인은 거룩한 곳에 들어오지 말라는 것이었다."]},
+  "“Aren’t you the Egyptian?”":{t:"그 애굽인으로 오해받다",
+   x:"바울을 구해 낸 로마 천부장은 처음에 그를 수배 중인 반역자로 여겨, 전에 소요를 일으키고 자객 사천 명을 거느리고 광야로 갔던 그 애굽인이 아니냐고 물었습니다. 요세푸스는 총독 벨릭스 때 감람산에 무리를 모으고 자기 명령에 예루살렘 성벽이 무너질 것이라고 장담한 애굽인 거짓 선지자를 기록합니다. 벨릭스의 군대가 그들을 흩었고, 그 애굽인은 달아났습니다.",
+   w:["애굽에서 온 거짓 선지자가 무리를 감람산으로 이끌었다. 벨릭스가 공격하자 그 애굽인은 달아났다."]},
+  "The high priest Ananias and a divided council":{t:"대제사장 아나니아와 갈라진 공회",
+   x:"공회 앞에서 대제사장 아나니아가 바울의 입을 치라고 명하자, 바울은 회칠한 담과 같은 그를 하나님이 치실 것이라고 맞섰습니다. 공회원 가운데 사두개인과 바리새인이 있음을 본 바울이 자기는 죽은 자의 부활 소망 때문에 심문을 받는다고 외치자 공회가 둘로 갈라졌습니다. 요세푸스는 두 가지를 다 확인해 줍니다. 사두개인은 영혼이 몸과 함께 죽는다고 가르쳤고, 탐욕스러운 아나니아는 하인들을 시켜 제사장들의 십일조를 빼앗다가 주후 66년 전쟁이 시작될 때 반란군에게 죽임을 당했습니다.",
+   w:["사두개인은 영혼이 몸과 함께 소멸한다고 말한다. 아나니아의 하인들은 제사장들에게 돌아갈 십일조를 힘으로 빼앗았고, 전쟁이 시작되자 반란군이 그를 죽였다."]},
+  "Governor Felix and Drusilla":{t:"총독 벨릭스와 드루실라",
+   x:"가이사랴에서 총독 벨릭스는 유대 여자인 아내 드루실라와 함께 바울을 불러 그리스도 예수를 믿는 도에 대해 들었습니다. 바울이 의와 절제와 장차 오는 심판을 강론하자 벨릭스는 두려워 그를 돌려보냈고, 돈을 받을까 바라며 두 해 동안 그를 감옥에 두었습니다. 요세푸스는 벨릭스가 아그립바 2세의 누이 드루실라를 설득해 남편을 떠나 자기와 결혼하게 했다고 기록합니다. 타키투스는 벨릭스가 노예의 마음으로 왕의 권력을 휘둘렀다고 썼습니다.",
+   w:["벨릭스는 아그립바의 누이 드루실라를 설득해 남편을 떠나 자기와 결혼하게 했다.","안토니우스 벨릭스는 온갖 잔혹함과 정욕에 빠져 노예의 마음으로 왕의 권력을 휘둘렀다."]},
+  "Festus, King Agrippa and Bernice":{t:"베스도와 아그립바 왕과 버니게",
+   x:"보르기오 베스도가 벨릭스의 후임으로 오자 바울은 가이사에게 상소했습니다. 며칠 뒤 아그립바 2세 왕과 그의 누이 버니게가 가이사랴에 왔고, 바울은 그들 앞에서 자기 이야기를 전했습니다. 아그립바는 바울이 짧은 시간에 자기를 그리스도인이 되게 하려 한다고 대답했습니다. 요세푸스는 네로가 베스도를 벨릭스의 후임으로 보냈고, 베스도가 재임 중에 죽었다고 기록합니다. 다음 총독이 오기 전의 그 공백에 주후 62년 주의 형제 야고보가 죽임을 당했습니다. 베스도의 부임은 바울의 생애 연대를 정하는 기준점 가운데 하나입니다.",
+   w:["네로는 보르기오 베스도를 벨릭스의 후임으로 보냈다. 베스도가 죽자 아나누스는 그 틈을 타 산헤드린을 소집했다."]},
   "Famine in Judea":{t:"유대의 큰 흉년",
    x:"요세푸스는 클라우디우스 황제 때 유대에 큰 기근이 들어, 아디아베네의 왕비 헬레나가 굶주린 예루살렘 사람들을 위해 이집트에서 곡식을 사 왔다고 기록합니다. 사도행전은 선지자 아가보가 이 흉년을 예언했고, 안디옥의 신자들이 바나바와 사울 편에 유대로 구제금을 보냈다고 말합니다.",
    w:["큰 기근이 유대를 덮치자 헬레나 왕비는 알렉산드리아에 사람을 보내 백성을 위해 곡식을 샀다."]},
@@ -1570,7 +1660,7 @@ KO.ap.paul = {name:"바울", sub:"다소 사람 사울", aka:"다소의 사울, 
   "Two years in prison at Caesarea":{t:"가이사랴에서 2년 동안 갇히다",
    x:"살해 음모를 피해 삼엄한 호위 속에 가이사랴로 옮겨진 바울은 총독 벨릭스와 베스도, 아그립바 왕 앞에서 자신을 변호했습니다. 베스도가 예루살렘에서 재판받자고 하자, 바울은 로마 시민의 권리를 사용했습니다. “내가 가이사께 상소하노라.”"},
   "Shipwrecked on Malta":{t:"멜리데에서 파선하다",
-   x:"죄수로 로마를 향해 항해하던 바울의 배는 두 주 동안 큰 폭풍을 만났습니다. 천사가 배에 탄 모든 사람이 살 것이라 약속했고, 배가 멜리데 앞바다에서 부서졌을 때 276명이 모두 뭍에 올랐습니다. 그곳에서 바울은 독사를 떨어 버리고도 해를 입지 않았고 병자들을 고쳤습니다."},
+   x:"죄수로 로마를 향해 항해하던 바울의 배는 두 주 동안 큰 폭풍을 만났습니다. 천사가 배에 탄 모든 사람이 살 것이라 약속했고, 배가 멜리데 앞바다에서 부서졌을 때 276명이 모두 뭍에 올랐습니다. 그곳에서 바울은 독사를 떨어 버리고도 해를 입지 않았고 병자들을 고쳤습니다. 고대의 배들은 9월 중순부터 3월까지 먼 바다 항해를 피했습니다. 누가는 금식하는 절기가 이미 지나 항해가 위태로웠다고 적고, 그 배가 알렉산드리아에서 로마로 곡식을 싣고 가던 배였다고 전합니다."},
   "Preaching in Rome, in chains":{t:"사슬에 매인 채 로마에서 전하다",
    x:"바울은 두 해 동안 로마에서 군인의 감시를 받으며 자기 셋집에 머물고, 찾아오는 모든 사람을 맞았습니다. 그는 담대하게 거침없이 하나님의 나라를 전하고 주 예수 그리스도에 관한 것을 가르쳤습니다. 에베소서, 빌립보서, 골로새서, 빌레몬서는 보통 이 투옥 기간에 쓴 것으로 봅니다."},
   "Released to travel again?":{t:"풀려나 다시 여행했을까?",
@@ -1626,6 +1716,14 @@ KO.wit = {
   golden:["『황금 전설』","야코부스 데 보라기네","중세의 성인전 모음."],
   nikephoros:["니케포로스 칼리스토스","『교회사』","1300년 뒤에 글을 쓴 비잔틴 역사가."],
   gallio:["갈리오 비문","그리스 델포이","갈리오를 아가야 총독이라 부르는 클라우디우스 황제의 편지. 바울의 고린도 체류를 주후 51–52년경으로 정해 준다."],
+  pilatestone:["빌라도 비문","가이사랴, 1961년 발견","티베리우스 황제를 위한 신전의 건축용 돌로, “유대 총독 본디오 빌라도”라는 이름이 새겨져 있다. 그가 살아 있던 때의 비문 가운데 그의 이름이 나오는 유일한 것이다."],
+  caiaphas:["가야바 유골함","예루살렘, 1990년 발견","옛 성 남쪽의 한 가족 무덤에서 나온 석회암 유골함으로, “가야바의 아들 요셉”이라고 새겨져 있다. 대부분의 학자는 대제사장 가야바의 뼈를 담았던 것으로 보지만, 의문을 제기하는 학자도 있다."],
+  templewarn:["성전 경고 비문","예루살렘, 1871년과 1935년 발견","헤롯 성전의 난간에 붙어 있던 헬라어 경고문으로, 안에 들어왔다가 잡힌 이방인은 죽음을 자초한 것이라고 경고한다. 요세푸스도 이 경고문을 묘사한다."],
+  politarch:["읍장(폴리타르크) 비문","데살로니가; 그중 하나는 대영박물관 소장","마게도냐에서 나온 수십 개의 비문, 특히 데살로니가의 비문들이 도시의 관리를 누가가 쓴 것과 같은 드문 칭호 ‘폴리타르크’로 부른다. 일부는 주후 1세기의 것이다."],
+  sergius:["세르기우스 파울루스 비문","로마","클라우디우스 시대의 비문에 루키우스 세르기우스 파울루스가 티베르 강변 관리관 가운데 하나로 나온다. 그가 사도행전의 총독인지는 논란이 있다."],
+  erastus:["에라스도 비문","고린도, 1929년 발견","극장 근처의 포장석에 에라스도가 조영관(아이딜리스) 직을 받은 보답으로 자기 비용을 들여 길을 포장했다고 새겨져 있다. 발굴자들은 1세기 중엽의 것으로 보았으나, 연대를 더 늦게 보거나 바울의 에라스도가 아니라고 보는 학자도 있다."],
+  salutaris:["살루타리스 비문","에베소 극장","주후 104년의 긴 비문으로, 아데미 여신의 은상들을 신전에서 극장까지 행렬로 옮기도록 정한다. 사도행전 19장이 묘사하는 아데미 숭배를 에베소 스스로 기록한 것이다."],
+  pliny:["대 플리니우스","『박물지』","그리스도인이 아닌 로마의 저술가이자 해군 제독. 주후 79년 베수비오 화산 폭발 때 죽었다."],
   takht:["탁티바히 비문","파키스탄 마르단 근처","『도마행전』의 ‘군다파르’인 인도-파르티아 왕 곤도파레스의 이름이 새겨진, 연대가 적힌 돌."],
   vatican:["바티칸 발굴","성 베드로 대성당 아래, 1939–1949년","이교도 묘지 안의 가난한 1세기 무덤 위에 주후 160년경의 작은 기념물이 서 있고, 주변에는 베드로를 부르는 낙서들이 있다."],
   ostian:["바울의 무덤","로마 성 밖 성 바울 대성당","‘PAULO APOSTOLO MART’라고 새겨진 4세기 석관. 안에서 나온 뼛조각은 1–2세기 것으로 측정되었다(2009년 발표)."],
@@ -2372,6 +2470,7 @@ function buildOverview(){
 
 /* ================= WITNESS HELPERS ================= */
 function witDate(W){
+  if(W.d) return ko() ? (W.dk || W.d) : W.d;
   if(ko()) return "주후 " + W.y + "년" + (W.k === "arch" ? "" : "경");
   return (W.k === "arch" ? "AD " : "c. AD ") + W.y;
 }
@@ -2608,10 +2707,12 @@ BK.push(["2 Thessalonians","데살로니가후서","2th"],["2 John","요한이�
 BK.sort(function(a, b){ return b[0].length - a[0].length; });
 
 /* strings */
+var EMP = [[14,37.2,"Tiberius","티베리우스","14–37"],[37.2,41.05,"Caligula","칼리굴라","37–41"],[41.05,54.8,"Claudius","클라우디우스","41–54"],[54.8,68.45,"Nero","네로","54–68"],[68.45,69.97,"Galba, Otho, Vitellius","갈바, 오토, 비텔리우스","68–69"],[69.97,79.5,"Vespasian","베스파시아누스","69–79"],[79.5,81.7,"Titus","티투스","79–81"],[81.7,96.7,"Domitian","도미티아누스","81–96"],[96.7,98.05,"Nerva","네르바","96–98"],[98.05,118,"Trajan","트라야누스","98–117"]];
+function empAt(Y){ for(var i = 0; i < EMP.length; i++) if(Y >= EMP[i][0] && Y < EMP[i][1]) return EMP[i]; return null; }
 var YCTX = [[30.4,"Pentecost in Jerusalem","예루살렘의 오순절"],[33.8,"Stephen is stoned; the church scatters","스데반의 순교, 교회가 흩어지다"],[34.1,"Saul meets Jesus on the Damascus road","사울이 다메섹 도상에서 예수를 만나다"],
-  [44,"Herod Agrippa kills James","헤롯 아그립바가 야고보를 죽이다"],[46,"Paul’s first journey","바울의 1차 전도 여행"],[49,"The Jerusalem Council","예루살렘 공의회"],[50,"Paul crosses into Europe","바울이 유럽으로 건너가다"],
+  [40.5,"Caligula orders his statue set up in the temple","칼리굴라가 성전에 자기 상을 세우라고 명하다"],[44,"Herod Agrippa kills James","헤롯 아그립바가 야고보를 죽이다"],[46,"Paul’s first journey","바울의 1차 전도 여행"],[49,"The Jerusalem Council","예루살렘 공의회"],[50,"Paul crosses into Europe","바울이 유럽으로 건너가다"],
   [57.4,"Paul is arrested in Jerusalem","바울이 예루살렘에서 체포되다"],[59.8,"Shipwreck on the way to Rome","로마로 가던 길의 파선"],[62,"James the Lord’s brother is stoned","주의 형제 야고보가 돌에 맞다"],
-  [64.5,"Rome burns; Nero’s persecution","로마 대화재와 네로의 박해"],[66,"The Jewish revolt begins","유대 반란이 시작되다"],[70,"Jerusalem and the temple destroyed","예루살렘과 성전이 무너지다"],
+  [64.5,"Rome burns; Nero’s persecution","로마 대화재와 네로의 박해"],[66,"The Jewish revolt begins","유대 반란이 시작되다"],[68.5,"Nero dies; a year of four emperors","네로가 죽고 네 황제의 해가 오다"],[70,"Jerusalem and the temple destroyed","예루살렘과 성전이 무너지다"],
   [95,"John exiled on Patmos","요한이 밧모로 유배되다"],[99.5,"John, the last apostle, dies","마지막 사도 요한이 죽다"]];
 (function(){
   var en = {
@@ -2842,6 +2943,8 @@ function ymRender(){
   var ctx = "";
   YCTX.forEach(function(c){ if(c[0] <= Y + 1e-6 && Y - c[0] < 3) ctx = ko() ? c[2] : c[1]; });
   $("ymCtx").textContent = ctx; $("ymCtx").hidden = !ctx;
+  var em = empAt(Y);
+  $("ymEmp").innerHTML = em ? '<span>' + esc(ko() ? "황제 " + em[3] : (em[2].indexOf(",") > 0 ? "Emperors " : "Emperor ") + em[2]) + '</span><span class="ye-y"> · ' + esc(ko() ? "주후 " + em[4] + "년" : "AD " + em[4]) + '</span>' : "";
   var r = $("ymRange"); if(Math.abs(+r.value - Y) > 0.05) r.value = Y.toFixed(1);
   r.setAttribute("aria-valuetext", ymLabelYear(Y));
 
@@ -3172,19 +3275,33 @@ function initOv(){
 }
 
 /* ================= READING: milestones walked, seals, story mode, guess before the case file ================= */
-var WALK = {seen:{}, guess:{}};
-(function(){ try { var s = JSON.parse(localStorage.getItem("apostles.walk") || "null"); if(s && typeof s === "object"){ WALK.seen = s.seen || {}; WALK.guess = s.guess || {}; } } catch(e){} })();
+/* seen milestones are stored by title, so adding milestones later never shifts anyone's progress */
+var WALK = {v:2, seen:{}, guess:{}};
+var WALK_NEW1 = {"Crucified under Pontius Pilate":1,"The high priests Annas and Caiaphas":1,"The governor under King Aretas":1,"The proconsul Sergius Paulus":1,"Before the city officials of Thessalonica":1,"“Great is Artemis of the Ephesians!”":1,"Erastus, the city’s director of public works":1,"The warning on the temple barrier":1,"“Aren’t you the Egyptian?”":1,"The high priest Ananias and a divided council":1,"Governor Felix and Drusilla":1,"Festus, King Agrippa and Bernice":1};
+(function(){ try {
+  var s = JSON.parse(localStorage.getItem("apostles.walk") || "null");
+  if(!s || typeof s !== "object") return;
+  WALK.guess = s.guess || {};
+  if(s.v === 2){ WALK.seen = s.seen || {}; return; }
+  /* version 1 kept a string of 0/1 per milestone position, before the history milestones of 2026-12-20 were added */
+  for(var id in (s.seen || {})){
+    var a = BY[id], bits = String(s.seen[id]); if(!a) continue;
+    var old = a.stops.filter(function(st){ return !WALK_NEW1[st.t]; }), o = {};
+    for(var j = 0; j < bits.length && j < old.length; j++) if(bits.charAt(j) === "1") o[old[j].t] = 1;
+    WALK.seen[id] = o;
+  }
+  walkSave();
+} catch(e){} })();
 function walkSave(){ try { localStorage.setItem("apostles.walk", JSON.stringify(WALK)); } catch(e){} }
-function seenHas(a, i){ return (WALK.seen[a.id] || "").charAt(i) === "1"; }
-function seenCount(a){ var s = (WALK.seen[a.id] || "").slice(0, a.stops.length), n = 0; for(var i = 0; i < s.length; i++) if(s.charAt(i) === "1") n++; return n; }
+function seenHas(a, i){ var o = WALK.seen[a.id], st = a.stops[i]; return !!(o && st && o[st.t]); }
+function seenCount(a){ var o = WALK.seen[a.id] || {}; return a.stops.filter(function(st){ return o[st.t]; }).length; }
 function walkedTotal(){ return AP.reduce(function(n, a){ return n + seenCount(a); }, 0); }
 function sealed(a){ return seenCount(a) === a.stops.length; }
 function sealCount(){ return AP.filter(sealed).length; }
 function walkMark(a, i){
-  var s = WALK.seen[a.id] || "";
-  while(s.length < a.stops.length) s += "0";
-  if(s.charAt(i) === "1") return;
-  WALK.seen[a.id] = s.slice(0, i) + "1" + s.slice(i + 1);
+  var o = WALK.seen[a.id] || (WALK.seen[a.id] = {}), st = a.stops[i];
+  if(!st || o[st.t]) return;
+  o[st.t] = 1;
   walkSave();
   var m = $("track").querySelector('.ms[data-i="' + i + '"]'); if(m) m.classList.add("seen");
   var chip = document.querySelector('[data-ob="chip"]'); if(chip) ovApply();
@@ -3284,7 +3401,7 @@ function initReading(){
   document.addEventListener("visibilitychange", function(){ if(document.hidden && STORY.on) storyStop(); });
   if(window.IntersectionObserver) new IntersectionObserver(function(en){ if(!en[0].isIntersecting && STORY.on) storyStop(); }).observe($("journey"));
   $("walkReset").addEventListener("click", function(){
-    storyStop(); WALK = {seen:{}, guess:{}}; walkSave();
+    storyStop(); WALK = {v:2, seen:{}, guess:{}}; walkSave();
     if(state.ap){ buildRoad(state.ap); paintRoad(false); renderDeath(state.ap); }
     sealPaint(); ovApply(); walkToast(esc(ko() ? "처음부터 다시 시작합니다." : "Starting over."));
   });

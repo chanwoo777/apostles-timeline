@@ -19,6 +19,10 @@ An interactive road map of the twelve apostles, Matthias and Paul, from the day 
 - **All the apostles on one map:** drag a year slider from AD 30 to 100, or press play (slow, normal or fast; it starts on its own when the map comes into view, unless your device asks for reduced motion), to watch the apostles spread out from Jerusalem, travel, and die one by one, until only John is left at Ephesus. The map names the emperor of each year, and the side list says what every apostle was doing. Tap a name or a dot to **follow one apostle**: his road so far is drawn on the map, the others fade back, and a card shows that year's milestone, place, date, a short summary and its source, with a button to open the full milestone.
 - **Where the New Testament was written:** all 27 books with their likely date, place and author, and how we know the place (the book itself says, inferred from the book, church tradition, or unknown), with buttons to show one group at a time. Gold markers show each book appearing on the year map where it was written.
 - **The deaths board** compares all 14 at a glance. **The witnesses** timeline places every source between AD 30 and 450, and can zoom in on AD 30–200, where most early witnesses sit.
+- **A question to start:** the Bible records the martyrdom of only one apostle, James (Acts 12:2), so how do we know what happened to the rest? Three buttons open the way in: walk Peter's road, watch AD 30–100 on the map, or guess how they died.
+- **Read the source:** every named witness links to a free online text of what he wrote (public-domain translations on New Advent, Perseus, LacusCurtius and Early Christian Writings), straight to the book or chapter where the citation allows. The finds (the Pilate Stone, the Gallio inscription and the rest) link to an encyclopedia article. The names on the witnesses timeline are links too.
+- **Share:** a button under each milestone and on each case file opens the phone's share sheet, or copies the link and a one-line summary.
+- **A page for each apostle:** every apostle has his own address in each language, such as `/peter/` and `/ko/peter/`, with `?m=7` for a milestone and `#case` for his case file. Shared links open on that milestone, the Back button returns to the apostle before, and each page has its own title, description and preview picture for search engines and KakaoTalk.
 - **한국어 / English** button switches the whole page. Korean uses the 개역개정 and links to the Korean Bible Society (대한성서공회). English uses the NIV and links to BibleGateway.
 - **The opening letters:** the word ΑΠΟΣΤΟΛΟΙ (apostles, "those who are sent") is spelled out in small Greek letters. Move through them to scatter them, or tap to send them out.
 - **A dark, lamp-lit design,** and a layout that works on a phone.
@@ -44,9 +48,15 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies. Fonts com
 | `styles.css` | Lamplight design (등잔불): cream and gold on dark sepia, italic serif headlines, small mono labels and a numbered index of the apostles; phone layout |
 | `app.js` | Map, roads, witnesses, death files, translations, the Greek letter field and all the data |
 | `favicon.svg` | Browser tab icon |
-| `og.png` | Preview image shown when the link is shared (KakaoTalk, social media, messages) |
+| `og.png` | Preview image shown when the home page is shared (KakaoTalk, social media, messages) |
+| `og/` | Preview pictures for each apostle, in English and Korean |
+| `<apostle>/`, `ko/`, `ko/<apostle>/` | A page for each apostle in each language, and the Korean home page, copied from `index.html` |
+| `sitemap.xml` | The list of pages for Google Search Console and Naver Search Advisor |
+| `tools/build-pages.js` | Writes the apostle pages, their preview pictures and the sitemap, and refreshes the `?v=` version strings |
 
-To try it locally, open `index.html` in a browser.
+To try it locally, open `index.html` in a browser. To try the apostle pages too, serve the folder as `/apostles-timeline/` with any static file server.
+
+**After changing `index.html`, `app.js`, `styles.css` or the text of a road,** run `node tools/build-pages.js` (it needs Node and Playwright with Chromium). `index.html` is the only page to edit by hand; the apostle pages are copied from it. Add `--no-og` to skip the pictures when only code changed. The site itself still runs as plain files, with no build step.
 
 ## Security
 

@@ -732,3 +732,28 @@ svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media (max-width:600px){.ym-emp .ye-y{display:none}}
 :root:root[data-lang="ko"] .ym-emp{font-size:12.5px;letter-spacing:.03em}
 .ym-emp:empty{display:none}
+
+/* ---- Opening question, sharing and source links (2026-12-20) ---- */
+:root:root .hook{order:2;margin:22px 0 0;max-width:44ch;font:400 clamp(1.45rem,2.3vw,1.95rem)/1.25 var(--f-display);color:var(--ink);text-wrap:pretty}
+:root:root .hook b{font-weight:400;color:var(--gold)}
+:root:root .hook em{display:block;margin-top:6px;font-style:italic;color:var(--ink-2)}
+:root:root[data-lang="ko"] .hook{font-size:clamp(1.2rem,1.9vw,1.55rem);line-height:1.5;max-width:30ch}
+:root:root[data-lang="ko"] .hook em{font-style:normal}
+:root:root .lede{order:3}
+:root:root .doors{order:4;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+:root:root .doors .btn{min-height:44px}
+:root:root .eyebrow{order:5}
+.doors svg,.sharebtn svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.d-share{margin-top:14px}
+.df-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.df-btns .btn{margin-top:0 !important}
+:root:root .sharebtn{min-height:44px}
+.srclink{margin-left:6px;white-space:nowrap;font-size:13px;color:var(--gold);text-underline-offset:3px}
+.srclink:hover{color:var(--ink)}
+.ch-who .srclink{font-weight:400}
+.wt-lab b a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.wt-lab b a:hover{color:var(--gold);text-decoration-color:var(--gold)}
+@media print{.sharebtn,.doors,.d-share{display:none !important}}
+.nos{max-width:70ch;margin:24px auto;padding:20px;border:1px solid var(--rule);color:var(--ink-2)}
+.nos h1,.nos h2{font-family:var(--f-display);font-weight:400;color:var(--ink)}
+.nos li{margin:4px 0}

@@ -20,7 +20,8 @@ An interactive road map of the twelve apostles, Matthias and Paul, from the day 
 - **Where the New Testament was written:** all 27 books with their likely date, place and author, and how we know the place (the book itself says, inferred from the book, church tradition, or unknown), with buttons to show one group at a time. Gold markers show each book appearing on the year map where it was written.
 - **The deaths board** compares all 14 at a glance. **The witnesses** timeline places every source between AD 30 and 450, and can zoom in on AD 30–200, where most early witnesses sit.
 - **A question to start:** the Bible records the martyrdom of only one apostle, James (Acts 12:2), so how do we know what happened to the rest? Three buttons open the way in: walk Peter's road, watch AD 30–100 on the map, or guess how they died.
-- **Read the source:** every named witness links to a free online text of what he wrote (public-domain translations on New Advent, Perseus, LacusCurtius and Early Christian Writings), straight to the book or chapter where the citation allows. The finds (the Pilate Stone, the Gallio inscription and the rest) link to an encyclopedia article. The names on the witnesses timeline are links too.
+- **Read the source:** every named witness links to a free online text of what he wrote (public-domain translations on New Advent, Perseus and Early Christian Writings), straight to the book or chapter where the citation allows. The finds (the Pilate Stone, the Gallio inscription and the rest) link to an encyclopedia article. The names on the witnesses timeline are links too.
+- **See the finds:** photos of the Pilate Stone, the Caiaphas bone box, the temple warning notice, the Gallio inscription, the Erastus stone, the politarch inscription and the shrine over Peter's grave appear beside their witnesses, each with its photographer and licence.
 - **Share:** a button under each milestone and on each case file opens the phone's share sheet, or copies the link and a one-line summary.
 - **A page for each apostle:** every apostle has his own address in each language, such as `/peter/` and `/ko/peter/`, with `?m=7` for a milestone and `#case` for his case file. Shared links open on that milestone, the Back button returns to the apostle before, and each page has its own title, description and preview picture for search engines and KakaoTalk.
 - **한국어 / English** button switches the whole page. Korean uses the 개역개정 and links to the Korean Bible Society (대한성서공회). English uses the NIV and links to BibleGateway.
@@ -36,6 +37,8 @@ Milestones are retold in plain words with short quotations, and each one links t
 
 Historical witnesses are paraphrased, not quoted. They include Josephus, Tacitus and Suetonius; Clement of Rome, Ignatius, Polycarp and Papias; Dionysius of Corinth, Hegesippus, Irenaeus and Polycrates; Clement of Alexandria, Tertullian, Origen, Eusebius and Jerome; the apocryphal Acts and later legends; and archaeology such as the Gallio inscription, the Takht-i-Bahi inscription and the excavations under St Peter's and at Hierapolis. The modern assessment comes from Sean McDowell, *The Fate of the Apostles* (2015; 2nd edition 2025).
 
+Photos of the finds come from Wikimedia Commons and are saved in `img/finds/`: the Pilate Stone by BRBurton (CC0); the Caiaphas ossuary by deror_avi (CC BY-SA 3.0); the temple warning inscription by oncenawhile (CC BY-SA 3.0); the Gallio inscription by Gérard (CC BY-SA 4.0); the Erastus stone by Rduncan2 (CC BY-SA 4.0); the politarch inscription, photographed by Richard Wilkison before 1874 (public domain); and the shrine beneath the altar of St Peter's by Dnalor 01 (CC BY-SA 3.0 AT). The resized copies keep the same licences.
+
 Only Scripture is the Bible. Everything else is marked as history or tradition. The timeline places the crucifixion in AD 30, and all dates are approximate. Dates and places for the New Testament books follow a common conservative reckoning; many scholars date some books later. Routes join known places; the Bible rarely names the roads the apostles took. Coastlines come from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
 
 ## How it's built
@@ -50,6 +53,7 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies. Fonts com
 | `favicon.svg` | Browser tab icon |
 | `og.png` | Preview image shown when the home page is shared (KakaoTalk, social media, messages) |
 | `og/` | Preview pictures for each apostle, in English and Korean |
+| `img/finds/` | Photos of the inscriptions and finds, from Wikimedia Commons (credits above) |
 | `<apostle>/`, `ko/`, `ko/<apostle>/` | A page for each apostle in each language, and the Korean home page, copied from `index.html` |
 | `sitemap.xml` | The list of pages for Google Search Console and Naver Search Advisor |
 | `tools/build-pages.js` | Writes the apostle pages, their preview pictures and the sitemap, and refreshes the `?v=` version strings |

@@ -757,3 +757,7 @@ svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nos{max-width:70ch;margin:24px auto;padding:20px;border:1px solid var(--rule);color:var(--ink-2)}
 .nos h1,.nos h2{font-family:var(--f-display);font-weight:400;color:var(--ink)}
 .nos li{margin:4px 0}
+.wfig{margin:12px 0 2px}
+.wfig img{display:block;width:100%;max-width:520px;height:auto;border-radius:3px;border:1px solid var(--rule);background:var(--raise)}
+.wfig figcaption{margin-top:6px;font-size:12px;line-height:1.45;color:var(--ink-3)}
+.wfig figcaption a{color:inherit;text-underline-offset:2px}

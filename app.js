@@ -620,13 +620,16 @@ var WIT = {
 };
 
 /* ================= READ THE SOURCE ================= */
-/* Free online texts for each witness: public-domain translations (New Advent, Perseus, LacusCurtius,
+/* Free online texts for each witness: public-domain translations (New Advent, Perseus,
    Early Christian Writings) and, for the finds, an encyclopedia article. srcUrl() turns a citation such as
    "Eusebius, Church History 3.39.15" or "Against Heresies 3.1.1" into a link to that book or chapter. */
 var NA = "https://www.newadvent.org/fathers/", ECW = "https://www.earlychristianwritings.com/text/", WP = "https://en.wikipedia.org/wiki/";
-var PERSEUS = "https://www.perseus.tufts.edu/hopper/text?doc=", THAYER = "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/";
+var PERSEUS = "https://www.perseus.tufts.edu/hopper/text?doc=";
+/* Perseus numbers Josephus by Whiston's book.chapter.section; the roads cite the modern section numbers */
+var JOS = {"AJ 20.200":"20.9.1", "AJ 20.198":"20.9.1", "AJ 18.89":"18.4.2", "AJ 18.35":"18.2.2", "AJ 18.109":"18.5.1", "AJ 18.16":"18.1.4", "AJ 20.141":"20.7.2",
+  "AJ 20.182":"20.8.9", "AJ 20.51":"20.2.5", "AJ 19.343":"19.8.2", "BJ 2.261":"2.13.5", "BJ 2.441":"2.17.9", "BJ 5.193":"5.5.2", "BJ 6.249":"6.4.5"};
 var SRCU = {
-  josephus:PERSEUS + "J.+AJ+1.1", tacitus:PERSEUS + "Tac.+Ann.+15.44", suetonius:THAYER + "Suetonius/12Caesars/Nero*.html",
+  josephus:PERSEUS + "J.+AJ+1", tacitus:PERSEUS + "Tac.+Ann.+15.44", suetonius:PERSEUS + "Suet.+Nero+16",
   clement:NA + "1010.htm", ignatius:NA + "0107.htm", polycarp:NA + "0136.htm", papias:NA + "0125.htm",
   irenaeus:NA + "0103.htm", polycrates:NA + "250105.htm", hegesippus:NA + "250102.htm", dionysius:NA + "250102.htm", gaius:NA + "250102.htm", origen:NA + "250103.htm",
   clemalex:NA + "0210.htm", heracleon:NA + "02104.htm", tertullian:NA + "0311.htm", eusebius:NA + "2501.htm", jerome:NA + "2708.htm",
@@ -649,11 +652,35 @@ function srcUrl(id, where){
   if(/To the Romans/.test(w)) return NA + "0107.htm";
   if(/Scorpiace/.test(w)) return NA + "0318.htm";
   if(/Lives of Illustrious Men/.test(w)) return NA + "2708.htm";
-  if((m = /^(Antiquities|Jewish War) (\d+)\.(\d+)/.exec(w))) return PERSEUS + (m[1] === "Antiquities" ? "J.+AJ+" : "J.+BJ+") + m[2] + "." + m[3];
+  if((m = /^(Antiquities|Jewish War) (\d+)\.(\d+)/.exec(w))){ var jk = (m[1] === "Antiquities" ? "AJ " : "BJ ") + m[2] + "." + m[3]; return PERSEUS + "J.+" + jk.slice(0, 2) + "+" + (JOS[jk] || m[2]); }
   if((m = /^(Annals|Histories) (\d+)\.(\d+)/.exec(w))) return PERSEUS + (m[1] === "Annals" ? "Tac.+Ann.+" : "Tac.+Hist.+") + m[2] + "." + m[3];
-  if((m = /^(Nero|Claudius) (\d+)/.exec(w))) return THAYER + "Suetonius/12Caesars/" + m[1] + "*.html#" + m[2];
+  if((m = /^(Nero|Claudius) (\d+)/.exec(w))) return PERSEUS + "Suet.+" + (m[1] === "Nero" ? "Nero" : "Cl.") + "+" + m[2];
   if(w && SRC_ONEWORK[id] === false) return null;
   return SRCU[id] || null;
+}
+/* Photos of the finds, saved in img/finds/ from Wikimedia Commons, each with its photographer and licence */
+var CC = {"CC0":"https://creativecommons.org/publicdomain/zero/1.0/", "CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 3.0 AT":"https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"};
+var FINDS = {
+  pilatestone:{w:900, h:600, by:"BRBurton", lic:"CC0", file:"Pontius_Pilate_Inscription.JPG",
+    a:"The Pilate Stone: a worn limestone block with a partly broken Latin inscription naming Pontius Pilate", ak:"빌라도 비문: 본디오 빌라도의 이름이 라틴어로 새겨진, 일부가 깨진 석회암 돌"},
+  caiaphas:{w:900, h:675, by:"deror_avi", lic:"CC BY-SA 3.0", file:"Ossuary_of_the_high_priest_Joseph_Caiaphas_P1180839.JPG",
+    a:"The Caiaphas ossuary: a limestone bone box carved with rosettes", ak:"가야바 유골함: 장미 무늬가 새겨진 석회암 유골함"},
+  templewarn:{w:900, h:606, by:"oncenawhile", lic:"CC BY-SA 3.0", file:"Jerusalem_Temple_Warning_Inscription.jpg",
+    a:"The temple warning inscription: a stone block with lines of Greek capital letters, now in the Istanbul Archaeology Museums", ak:"성전 경고문: 그리스어 대문자가 여러 줄 새겨진 돌, 지금은 이스탄불 고고학 박물관에 있음"},
+  gallio:{w:500, h:528, by:"Gérard", lic:"CC BY-SA 4.0", file:"Delphes_Gallion.jpg",
+    a:"A fragment of the Gallio inscription from Delphi, with Gallio’s name outlined", ak:"델포이에서 나온 갈리오 비문 조각, 갈리오의 이름에 테두리가 표시되어 있음"},
+  erastus:{w:900, h:519, by:"Rduncan2", lic:"CC BY-SA 4.0", file:"Erastus_stone_at_Theater_of_Corinth_(cropped).jpg",
+    a:"The Erastus paving stone near the theater at Corinth, with large Latin letters", ak:"고린도 극장 근처의 에라스도 포장석: 큼직한 라틴어 글자가 새겨져 있음"},
+  politarch:{w:900, h:636, by:"Richard Wilkison", lic:"Public domain", file:"Politarch_inscription,_Golden_Gate_Thessaloniki,_before_1874.png",
+    a:"A photograph taken before 1874 of the politarch inscription on a city gate of Thessalonica", ak:"1874년 이전에 찍은 사진: 데살로니가 성문에 있던 읍장(폴리타르크) 비문"},
+  vatican:{w:900, h:601, by:"Dnalor 01", lic:"CC BY-SA 3.0 AT", file:"Rom,_Vatikan,_Petrusgrab_unterhalb_des_Papstaltars_des_Petersdoms_in_den_Vatikanischen_Grotten.jpg",
+    a:"The niche with a mosaic of Christ beneath the high altar of St Peter’s Basilica, above the place honored as Peter’s grave", ak:"성 베드로 대성당 중앙 제대 아래, 베드로의 무덤으로 기려지는 자리 위의 그리스도 모자이크 벽감"}
+};
+function findFig(id){
+  var f = FINDS[id]; if(!f) return "";
+  var lic = CC[f.lic] ? '<a href="' + CC[f.lic] + '" target="_blank" rel="noopener noreferrer">' + esc(f.lic) + '</a>' : esc(ko() && f.lic === "Public domain" ? "퍼블릭 도메인" : f.lic);
+  return '<figure class="wfig"><img src="' + ROOT + 'img/finds/' + id + '.jpg" width="' + f.w + '" height="' + f.h + '" alt="' + esc(ko() ? f.ak : f.a) + '" loading="lazy" decoding="async">' +
+    '<figcaption>' + esc(tr("photoBy")) + ' ' + esc(f.by) + ' · ' + lic + ' · <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.file).replace(/%2C/g, ",") + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>';
 }
 function srcLink(id, where){
   var u = srcUrl(id, where); if(!u) return "";
@@ -1123,7 +1150,7 @@ KO.ui = {
   n5b:"사도라 불린 다른 사람들",
   n5:"신약 성경은 바나바(행 14:14), 주의 형제 야고보(갈 1:19), 안드로니고와 유니아(롬 16:7)도 교회가 보낸 사자라는 넓은 뜻에서 사도라고 부릅니다. 이 지도는 열두 사도와 맛디아와 바울을 따라갑니다.",
   n6b:"본문과 지도",
-  n6:"모든 이정표는 개역개정 성경을 바탕으로 쉬운 말로 다시 풀어 쓰고, 짧게 인용했으며, 대한성서공회의 <a href=\"https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=jhn&chap=1\" target=\"_blank\" rel=\"noopener\">개역개정 성경</a> 본문으로 연결됩니다. 역사적 증인마다 그가 쓴 글의 무료 온라인 번역(주로 New Advent, Perseus, LacusCurtius에 있는 저작권이 끝난 영어 번역)으로 연결됩니다. 해안선은 Natural Earth 자료를 단순화한 것입니다. 경로는 알려진 장소들을 이은 것이며, 성경은 실제로 지난 길을 거의 밝히지 않습니다.",
+  n6:"모든 이정표는 개역개정 성경을 바탕으로 쉬운 말로 다시 풀어 쓰고, 짧게 인용했으며, 대한성서공회의 <a href=\"https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=jhn&chap=1\" target=\"_blank\" rel=\"noopener\">개역개정 성경</a> 본문으로 연결됩니다. 역사적 증인마다 그가 쓴 글의 무료 온라인 번역(주로 New Advent와 Perseus에 있는 저작권이 끝난 영어 번역)으로 연결됩니다. 해안선은 Natural Earth 자료를 단순화한 것입니다. 경로는 알려진 장소들을 이은 것이며, 성경은 실제로 지난 길을 거의 밝히지 않습니다.",
   hometown:"고향", before:"부르심 전", death:"죽음", road:"길", gtk:"알아 두기",
   after:"부활 이후 →", fromStart:"처음부터", last:"마지막 이정표", howDie:"어떻게 죽었나? ↓",
   roadOf:"{n}의 길", milestone:"이정표 {i} / {n}",
@@ -2535,7 +2562,7 @@ function witLi(w, refY, say){
   return '<li class="wit t-' + W.k + '"><div class="wh"><span class="wn">' + esc(WN(W)) + '</span><span class="wd">' + esc(witDate(W)) + (gap ? " · " + esc(gap) : "") + '</span></div>' +
     '<p class="ws">' + esc(say) + '</p>' +
     '<p class="wr"><span class="wtier">' + esc(TRN(W.k)) + '</span>' + (where ? " · " + esc(where) : "") + srcLink(w[0], w[2]) + '</p>' +
-    '<p class="wrel">' + esc(WR(W)) + '</p></li>';
+    '<p class="wrel">' + esc(WR(W)) + '</p>' + findFig(w[0]) + '</li>';
 }
 function pips(lv){
   var s = '<span class="pips lv' + lv + '" role="img" aria-label="' + esc(tr("strength", {l:lv})) + '">';
@@ -2587,7 +2614,7 @@ function renderDeath(a){
       (g2 != null && W.k !== "arch" ? '<span class="gapbar" aria-hidden="true"><i style="width:' + Math.max(3, bar).toFixed(1) + '%"></i></span>' : '') + '</div>' +
       '<div class="ch-body"><p class="ch-who">' + (isS ? '<a href="' + RU(w[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(RL(w[2])) + (ko() ? ' (개역개정)' : ' (NIV)') + '</a>' : esc(WN(W)) + ' <span>· ' + esc(w[2] ? CI(w[2]) : WW(W)) + '</span>' + srcLink(w[0], w[2])) + '</p>' +
       '<p class="ch-say">' + esc(DSAY(a, j)) + '</p>' +
-      (isS ? '' : '<p class="ch-tier"><b>' + esc(TRN(k)) + '.</b> ' + esc(WR(W)) + '</p>') + '</div></li>';
+      (isS ? '' : '<p class="ch-tier"><b>' + esc(TRN(k)) + '.</b> ' + esc(WR(W)) + '</p>' + findFig(w[0])) + '</div></li>';
   });
   html += '</ol>' + (fold && shown > 3 ? '<button type="button" class="btn dg-more" data-wmore="1" data-n="' + shown + '" aria-expanded="false">' + esc(tr("wMore", {n:shown})) + '</button>' : '') + '</div><div class="df-side">';
   var alt = DFv(a, "alt");
@@ -3488,11 +3515,11 @@ var LVT = {5:["Scripture itself records it.","성경이 직접 기록합니다."
   for(var y in k) KO.ui[y] = k[y];
 })();
 (function(){
-  var en = {doorsAria:"Where to start", srcRead:"Read the text ↗", srcFind:"About the find ↗", newTab:"opens in a new tab",
+  var en = {doorsAria:"Where to start", photoBy:"Photo:", srcRead:"Read the text ↗", srcFind:"About the find ↗", newTab:"opens in a new tab",
     shareStopBtn:"Share this milestone", shareCaseBtn:"Share this case", shareCopied:"Link copied. Paste it anywhere to share.", shareFail:"Copy this link to share it:",
     shareStop:"{n} · {t} ({d}). Walk the road of the apostles, from the Gospels to the historical witnesses.",
     shareCase:"How did {n} die? The witnesses weighed: {v} ({l}). Earliest account: {f}."};
-  var k = {srcRead:"원문 읽기(영어) ↗", srcFind:"발견물 자세히(영어) ↗", newTab:"새 탭에서 열림",
+  var k = {photoBy:"사진:", srcRead:"원문 읽기(영어) ↗", srcFind:"발견물 자세히(영어) ↗", newTab:"새 탭에서 열림",
     shareStopBtn:"이 이정표 공유", shareCaseBtn:"이 사건 파일 공유", shareCopied:"링크를 복사했습니다. 원하는 곳에 붙여 넣어 공유하세요.", shareFail:"이 링크를 복사해 공유하세요:",
     shareStop:"{n} · {t} ({d}). 복음서에서 역사적 증인들까지, 사도들이 걸어간 길을 따라가 보세요.",
     shareCase:"{n}의 마지막은 어떠했을까요? 증인들을 저울질한 결과: {v} ({l}). 가장 이른 기록: {f}."};
@@ -3557,6 +3584,7 @@ function initDoors(){
   el.addEventListener("click", function(ev){
     var b = ev.target.closest("[data-door]"); if(!b) return;
     var d = b.getAttribute("data-door");
+    if(STORY.on) storyStop();
     if(d === "road"){
       go("peter", BY.peter.def);
       scrollToEl($("journey"));

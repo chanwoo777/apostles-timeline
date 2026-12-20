@@ -659,7 +659,7 @@ function srcUrl(id, where){
   return SRCU[id] || null;
 }
 /* Photos of the finds, saved in img/finds/ from Wikimedia Commons, each with its photographer and licence */
-var CC = {"CC0":"https://creativecommons.org/publicdomain/zero/1.0/", "CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 3.0 AT":"https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"};
+var CC = {"CC0":"https://creativecommons.org/publicdomain/zero/1.0/", "CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 3.0 AT":"https://creativecommons.org/licenses/by-sa/3.0/at/deed.en", "CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 2.5":"https://creativecommons.org/licenses/by-sa/2.5/", "CC BY-SA 3.0 igo":"https://creativecommons.org/licenses/by-sa/3.0/igo/", "CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/"};
 var FINDS = {
   pilatestone:{w:900, h:600, by:"BRBurton", lic:"CC0", file:"Pontius_Pilate_Inscription.JPG",
     a:"The Pilate Stone: a worn limestone block with a partly broken Latin inscription naming Pontius Pilate", ak:"빌라도 비문: 본디오 빌라도의 이름이 라틴어로 새겨진, 일부가 깨진 석회암 돌"},
@@ -676,11 +676,88 @@ var FINDS = {
   vatican:{w:900, h:601, by:"Dnalor 01", lic:"CC BY-SA 3.0 AT", file:"Rom,_Vatikan,_Petrusgrab_unterhalb_des_Papstaltars_des_Petersdoms_in_den_Vatikanischen_Grotten.jpg",
     a:"The niche with a mosaic of Christ beneath the high altar of St Peter’s Basilica, above the place honored as Peter’s grave", ak:"성 베드로 대성당 중앙 제대 아래, 베드로의 무덤으로 기려지는 자리 위의 그리스도 모자이크 벽감"}
 };
+/* the place a milestone's photo shows: where it happened, or the last place named before it */
+function photoKey(a, i){
+  var st = a.stops[i], own = st.hist && st.ev ? st.ev : st.p, base = baseKey(own) || locAt(a, i), t = st.t || "";
+  if(base === "jerusalem" && /Gethsemane|kiss/i.test(t)) return "gethsemane";
+  if(own && own !== "jerusalem" && PHOTOS[own]) return own;
+  if(base === "jerusalem"){
+    /* so Jerusalem's many milestones do not all show the same picture */
+    if(/Ascension|end of the age/.test(t)) return "olives";
+    if(/Gethsemane|kiss/i.test(t)) return "gethsemane";
+    if(/upper room|Pentecost|risen Jesus stands|unconvinced|My Lord and my God|by lot|choice of Matthias|place taken|show yourself|Reclining|Show us the Father|know the way/i.test(t)) return "upperroom";
+    if(/temple|Jailed|Teaching the first church|walk”|the Seven|Ordinary men|Egyptian|divided council|high priests/i.test(t)) return "temple";
+  }
+  return base;
+}
+/* Photos of the places, saved in img/places/ from Wikimedia Commons. c / ck: caption when it is not just the place name */
+var PHOTOS = {
+  jerusalem:{"w": 960, "h": 640, "by": "Edmund Gall", "lic": "CC BY-SA 2.0", "file": "2014-06_East_Jerusalem_090_(14936890061).jpg", "a": "Jerusalem’s Old City seen from the Mount of Olives, with the golden Dome of the Rock", "ak": "감람산에서 바라본 예루살렘 구시가지와 황금빛 바위 돔", "c": "Jerusalem’s Old City today", "ck": "오늘날의 예루살렘 구시가지"},
+  upperroom:{"w": 853, "h": 640, "by": "See The Holy Land", "lic": "CC BY-SA 2.0", "file": "Cenacle_on_Mount_Zion.jpg", "a": "A vaulted stone hall with pointed arches and a carved pillar", "ak": "뾰족한 아치와 조각된 기둥이 있는 둥근 천장의 돌 방", "c": "The Cenacle on Mount Zion, a later building on the traditional site of the upper room", "ck": "시온산의 다락방 기념 건물(후대에 전승 장소에 지은 건물)"},
+  olives:{"w": 960, "h": 531, "by": "Andrew Shiva", "lic": "CC BY-SA 4.0", "file": "2013-Aerial-Mount_of_Olives.jpg", "a": "The Mount of Olives from the air, with olive groves and old churches on its slope", "ak": "하늘에서 본 감람산: 비탈에 올리브 숲과 오래된 교회들이 있음"},
+  gethsemane:{"w": 960, "h": 417, "by": "Tango7174", "lic": "CC BY-SA 4.0", "file": "Jerusalem_Gethsemane_tango7174.jpg", "a": "Ancient olive trees with twisted trunks in a walled garden", "ak": "담으로 둘러싸인 정원의, 줄기가 비틀린 오래된 올리브 나무들", "c": "Olive trees in the garden of Gethsemane", "ck": "겟세마네 동산의 올리브 나무"},
+  temple:{"w": 960, "h": 552, "by": "Berthold Werner", "lic": "Public domain", "file": "Jerusalem_Modell_BW_2.JPG", "a": "A large stone model of the temple courts and walls of Jerusalem", "ak": "예루살렘 성전 뜰과 성벽을 재현한 커다란 돌 모형", "c": "Herod’s temple in a model of first-century Jerusalem (Israel Museum)", "ck": "1세기 예루살렘 모형 속 헤롯 성전(이스라엘 박물관)"},
+  bethany:{"w": 853, "h": 640, "by": "Marion Doss", "lic": "CC BY-SA 2.0", "file": "Lazarus_Bethany.JPG", "a": "Visitors at a low doorway cut into a rock wall, with signs above it", "ak": "바위 벽을 깎아 만든 낮은 입구 앞의 방문객들과 그 위의 안내판", "c": "Bethany: the traditional tomb of Lazarus", "ck": "베다니: 전승 속 나사로의 무덤"},
+  galilee:{"w": 960, "h": 586, "by": "Zachi Evenor and MathKnight", "lic": "CC BY-SA 4.0", "file": "Kinneret_cropped.jpg", "a": "The blue Sea of Galilee seen from green hills above its shore", "ak": "호숫가 위 푸른 언덕에서 바라본 파란 갈릴리 바다", "c": "The Sea of Galilee", "ck": "갈릴리 바다"},
+  rome:{"w": 960, "h": 394, "by": "Wolfgang Moroder", "lic": "CC BY-SA 3.0", "file": "Foro_Romano_Musei_Capitolini_Roma.jpg", "a": "Columns and ruined temples of the Roman Forum below the Capitoline Hill", "ak": "카피톨리노 언덕 아래 로마 포룸의 기둥과 무너진 신전들", "c": "The Roman Forum", "ck": "로마 포룸"},
+  capernaum:{"w": 960, "h": 638, "by": "Eddie Gerald", "lic": "CC BY-SA 3.0 igo", "file": "Sites_of_Christianity_in_the_Galillee_-_Ruins_of_the_ancient_Great_Synagogue_at_Capernaum_(or_Kfar_Nahum)_on_the_shore_of_the_Lake_of_Galilee,_Northern_Israel.jpg", "a": "White limestone columns and walls of an ancient synagogue", "ak": "고대 회당의 하얀 석회암 기둥과 벽", "c": "Capernaum: the synagogue ruins, built over the town’s first-century synagogue", "ck": "가버나움: 1세기 회당 터 위에 세워진 회당 유적"},
+  bethanyjordan:{"w": 853, "h": 640, "by": "Producer", "lic": "CC BY-SA 3.0", "file": "Bethany_(5).JPG", "a": "A shaded pool with steps leading down into green water", "ak": "녹색 물로 내려가는 계단이 있는, 지붕 그늘 아래의 웅덩이", "c": "The baptism site at Bethany beyond the Jordan", "ck": "요단강 건너편 베다니의 세례 터"},
+  ephesus:{"w": 826, "h": 640, "by": "Benh LIEU SONG", "lic": "CC BY-SA 3.0", "file": "Ephesus_Celsus_Library_Façade.jpg", "a": "The two-storey marble façade of the Library of Celsus with columns and statues", "ak": "기둥과 조각상이 있는 켈수스 도서관의 2층 대리석 정면", "c": "Ephesus: the Library of Celsus (2nd century)", "ck": "에베소: 켈수스 도서관(2세기)"},
+  caesarea:{"w": 450, "h": 640, "by": "אסף.צ", "lic": "Public domain", "file": "Caesarea.JPG", "a": "An aerial view of the coast at Caesarea with the ancient harbor", "ak": "고대 항구가 보이는 가이사랴 해안의 항공 사진", "c": "Caesarea’s coast from the air", "ck": "하늘에서 본 가이사랴 해안"},
+  corinth:{"w": 853, "h": 640, "by": "MM", "lic": "Public domain", "file": "CorintoScaviTempioApollo.jpg", "a": "Seven tall weathered columns of the temple of Apollo", "ak": "풍화된 아폴론 신전의 높은 기둥 일곱 개", "c": "Corinth: the temple of Apollo", "ck": "고린도: 아폴론 신전"},
+  tabor:{"w": 960, "h": 540, "by": "Noamdahary", "lic": "CC BY-SA 4.0", "file": "הר_תבור_במבט_מדרום_מערב.jpg", "a": "The rounded hill of Mount Tabor rising above a plain", "ak": "평야 위로 솟은 둥근 다볼산", "c": "Mount Tabor", "ck": "다볼산"},
+  antioch:{"w": 960, "h": 636, "by": "Carole Raddato", "lic": "CC BY-SA 2.0", "file": "ChurchSaintPeterAntakya.jpg", "a": "A stone church front built into a cliff face", "ak": "절벽에 붙여 지은 돌 교회의 정면", "c": "Antioch: the cave church of St Peter", "ck": "안디옥: 성 베드로 동굴 교회"},
+  india:{"w": 555, "h": 640, "by": "PlaneMad", "lic": "CC BY-SA 2.5", "file": "Santhome_Basilica.jpg", "a": "A tall white church with a pointed spire against a blue sky", "ak": "파란 하늘을 배경으로 한 뾰족한 첨탑의 하얀 성당", "c": "San Thome Basilica, Chennai, over the traditional tomb of Thomas", "ck": "첸나이의 산 토메 대성당(전승 속 도마의 무덤 위에 있음)"},
+  samaria:{"w": 960, "h": 640, "by": "יעקב", "lic": "CC BY-SA 4.0", "file": "Sabastia7856_d55.JPG", "a": "A village on a hillside among olive trees", "ak": "올리브 나무 사이 언덕에 자리한 마을", "c": "Sebastia, ancient Samaria", "ck": "고대 사마리아였던 세바스티아"},
+  bethsaida:{"w": 853, "h": 640, "by": "Hanay", "lic": "CC BY-SA 3.0", "file": "Tel_Bethsaida_(2).jpg", "a": "Low stone walls of an excavated street beside a tree", "ak": "나무 옆 발굴된 거리의 낮은 돌담", "c": "Ruins at Bethsaida", "ck": "벳새다 유적"},
+  hierapolis:{"w": 960, "h": 425, "by": "Bernard Gagnon", "lic": "CC BY-SA 3.0", "file": "Hierapolis_01.jpg", "a": "Ruined stone buildings on a plain below hills", "ak": "언덕 아래 평지의 무너진 돌 건물들", "c": "The ruins of Hierapolis", "ck": "히에라볼리 유적"},
+  armenia:{"w": 960, "h": 491, "by": "Diego Delso", "lic": "CC BY-SA 4.0", "file": "Monasterio_Khor_Virap,_Armenia,_2016-10-01,_DD_25.jpg", "a": "A small monastery on a hill below a snow-capped mountain", "ak": "눈 덮인 산 아래 언덕 위의 작은 수도원", "c": "Khor Virap monastery below Mount Ararat", "ck": "아라랏산 아래의 코르 비라프 수도원"},
+  persia:{"w": 960, "h": 636, "by": "Laurens R. Krol", "lic": "CC BY 4.0", "file": "2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg", "a": "Carved stone doorways of a ruined palace", "ak": "무너진 궁전의 돌 조각 문들", "c": "Persepolis, the old Persian royal city", "ck": "옛 페르시아 왕도 페르세폴리스"},
+  damascus:{"w": 747, "h": 640, "by": "Bernard Gagnon", "lic": "CC BY-SA 3.0", "file": "Bab_Sharqi,_Damascus.jpg", "a": "An old stone gate with three arches and a minaret behind it", "ak": "아치 세 개가 있는 오래된 돌문과 그 뒤의 첨탑", "c": "Damascus: Bab Sharqi, the east gate at the end of Straight Street", "ck": "다메섹: ‘곧은 길’ 끝의 동문 밥 샤르키"},
+  paphos:{"w": 960, "h": 351, "by": "Sergey Galyonkin", "lic": "CC BY-SA 2.0", "file": "Paphos_panorama_-_Cyprus_-_3_May_2015.jpg", "a": "The ruins of ancient Paphos beside the sea", "ak": "바닷가의 고대 바보 유적", "c": "Paphos", "ck": "바보"},
+  caesareaphilippi:{"w": 853, "h": 640, "by": "gugganij", "lic": "CC BY-SA 3.0", "file": "Banias_Spring_Cliff_Pan's_Cave.JPG", "a": "A stream running past reeds below a cliff with a cave", "ak": "동굴이 있는 절벽 아래 갈대 사이로 흐르는 시냇물", "c": "Caesarea Philippi: the spring below the cliff at Banias", "ck": "가이사랴 빌립보: 바니아스 절벽 아래의 샘"},
+  joppa:{"w": 960, "h": 540, "by": "Andrew Shiva", "lic": "CC BY-SA 4.0", "file": "ISR-2013-Aerial-Jaffa-Port_of_Jaffa.jpg", "a": "An aerial view of an old harbor town by the sea", "ak": "바닷가 옛 항구 도시의 항공 사진", "c": "The old port of Jaffa (Joppa)", "ck": "욥바(야파)의 옛 항구"},
+  pontus:{"w": 960, "h": 640, "by": "Ahmtzngn34", "lic": "CC BY-SA 4.0", "file": "Yeşilırmak2.jpg", "a": "A city along a river in a deep green valley", "ak": "깊고 푸른 골짜기의 강을 따라 자리한 도시", "c": "Amasya, an old city of Pontus", "ck": "본도의 옛 도시 아마시아"},
+  jericho:{"w": 853, "h": 640, "by": "Ester Inbar", "lic": "Attribution", "file": "WadiKelt_ST_06.jpg", "a": "A deep desert canyon with a monastery clinging to its wall", "ak": "수도원이 벽에 붙어 있는 깊은 사막 협곡", "c": "Wadi Qelt on the road from Jerusalem to Jericho", "ck": "예루살렘에서 여리고로 가는 길의 와디 켈트"},
+  patmos:{"w": 853, "h": 640, "by": "Vladimir Boskovic", "lic": "Public domain", "file": "Cave_of_the_Apocalypse.jpg", "a": "A white-washed chapel built over a cave entrance", "ak": "동굴 입구 위에 지은 하얀 예배당", "c": "Patmos: the Cave of the Apocalypse", "ck": "밧모: 계시의 동굴"},
+  parthia:{"w": 960, "h": 638, "by": "Husseinal-mauktar", "lic": "CC BY-SA 4.0", "file": "اثار_الحضر.jpg", "a": "Ruined stone arches and columns of a temple", "ak": "신전의 무너진 돌 아치와 기둥", "c": "Hatra, a city of the Parthian era", "ck": "파르티아 시대의 도시 하트라"},
+  ethiopia:{"w": 960, "h": 461, "by": "Wufei07", "lic": "Public domain", "file": "NubianMeroePyramids30sep2005(2).jpg", "a": "Steep small pyramids standing in desert sand", "ak": "사막 모래 위에 서 있는 가파른 작은 피라미드들", "c": "Pyramids of Meroë in ancient Kush", "ck": "고대 구스의 메로에 피라미드"},
+  edessa:{"w": 960, "h": 639, "by": "Dosseman", "lic": "CC BY-SA 4.0", "file": "Balıklıgöl_park_9401.jpg", "a": "A hilltop fortress above a park with trees", "ak": "나무가 있는 공원 위 언덕의 요새", "c": "Edessa (Şanlıurfa) today", "ck": "오늘날의 에데사(샨르우르파)"},
+  alexandria:{"w": 957, "h": 640, "by": "Codex", "lic": "CC BY-SA 3.0", "file": "Alexandrie_Théâtre_romain_2.jpg", "a": "Curved marble seats of a small Roman theater", "ak": "작은 로마 극장의 둥근 대리석 좌석", "c": "Alexandria: the Roman theater", "ck": "알렉산드리아: 로마 극장"},
+  colchis:{"w": 960, "h": 540, "by": "კოლხი", "lic": "CC BY-SA 4.0", "file": "Castle_of_Gonio2.jpg", "a": "An aerial view of a square fortress with green lawns inside its walls", "ak": "성벽 안에 푸른 잔디가 있는 네모난 요새의 항공 사진", "c": "Gonio fortress (ancient Apsaros), where tradition places the tomb of Matthias", "ck": "고니오 요새(고대 압사로스): 전승 속 맛디아의 무덤 자리"},
+  tarsus:{"w": 853, "h": 640, "by": "Nedim Ardoğa", "lic": "CC BY-SA 3.0", "file": "Cleopatra's_Gate,_Tarsus,_Mersin_Province.jpg", "a": "A tall stone archway between palm trees", "ak": "야자수 사이에 선 높은 돌 아치", "c": "Tarsus: the Roman gate called Cleopatra’s Gate", "ck": "다소: ‘클레오파트라의 문’이라 불리는 로마 시대 성문"},
+  arabia:{"w": 960, "h": 640, "by": "Azurfrog", "lic": "CC BY-SA 3.0", "file": "Al_Deir_Petra.JPG", "a": "A huge temple façade carved into rose-colored rock", "ak": "장밋빛 바위를 깎아 만든 거대한 신전 정면", "c": "Petra, the Nabataean capital", "ck": "나바테아의 수도 페트라"},
+  pisidianantioch:{"w": 853, "h": 640, "by": "Maderibeyza", "lic": "CC BY-SA 3.0", "file": "Antiocheia_in_Psidia.jpg", "a": "Scattered ruins on a dry hillside below mountains", "ak": "산 아래 메마른 비탈에 흩어진 유적", "c": "The ruins of Pisidian Antioch", "ck": "비시디아 안디옥 유적"},
+  troas:{"w": 853, "h": 640, "by": "Horacio36", "lic": "CC BY-SA 3.0", "file": "Troas_Therme_2.JPG", "a": "A crumbling stone arch among bushes", "ak": "덤불 사이의 허물어진 돌 아치", "c": "Troas: ruins of the Roman baths", "ck": "드로아: 로마 목욕탕 유적"},
+  philippi:{"w": 938, "h": 640, "by": "Marsyas", "lic": "CC BY-SA 3.0", "file": "Philippi_city_center.jpg", "a": "The excavated center of an ancient city seen from above", "ak": "위에서 내려다본 고대 도시 중심부 발굴지", "c": "The ruins of Philippi", "ck": "빌립보 유적"},
+  thessalonica:{"w": 960, "h": 583, "by": "Ribouldingue", "lic": "CC BY-SA 4.0", "file": "Galerius_Arch_(Thessaloniki)_(cropped).jpg", "a": "A Roman brick arch with carved stone panels on a city street", "ak": "시내 거리에 선, 돌 부조가 새겨진 로마 벽돌 개선문", "c": "Thessalonica: the Arch of Galerius (c. AD 300)", "ck": "데살로니가: 갈레리우스 개선문(AD 300년경)"},
+  athens:{"w": 853, "h": 640, "by": "O.Mustafin", "lic": "CC0", "file": "Areopagus_hill.jpg", "a": "A bare rocky hill with people standing on top among trees", "ak": "나무들 사이, 꼭대기에 사람들이 서 있는 바위 언덕", "c": "Athens: the Areopagus (Mars Hill)", "ck": "아테네: 아레오바고(마르스 언덕)"},
+  miletus:{"w": 951, "h": 640, "by": "Bernard Gagnon", "lic": "CC BY-SA 3.0", "file": "Miletus_-_Ancient_Greek_theatre_02.jpg", "a": "The large stone theater of Miletus under a cloudy sky", "ak": "구름 낀 하늘 아래 밀레도의 거대한 돌 극장", "c": "Miletus: the Greek theater", "ck": "밀레도: 그리스 극장"},
+  nicopolis:{"w": 960, "h": 568, "by": "Marsyas", "lic": "CC BY-SA 3.0", "file": "Nicopolis_nymphaeum.jpg", "a": "Ruined brick arches among green plants", "ak": "푸른 풀 사이의 무너진 벽돌 아치", "c": "Nicopolis: ruins of the nymphaeum", "ck": "니고볼리: 님파이움 유적"},
+  patras:{"w": 960, "h": 635, "by": "Carole Raddato", "lic": "CC BY-SA 2.0", "file": "The_recently_restored_Roman_Odeon_of_Ancient_Patrai,_built_before_160_AD,_Patras,_Greece_(14244629163).jpg", "a": "A restored Roman odeon with semicircular white seats", "ak": "반원형 하얀 좌석이 있는 복원된 로마 오데온", "c": "Patras: the Roman odeon", "ck": "바드라: 로마 오데온"}
+};
+PHOTOS.lake = Object.assign({img:"galilee"}, PHOTOS.galilee);
+/* Portraits of the apostles, saved in img/apostles/ (and a small round copy, -s.jpg, for the year map) */
+var PORTRAITS = {
+  "peter":{"w": 280, "h": 360, "lic": "Public domain", "file": "Pope-peter_pprubens.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1610–12, Museo del Prado", "ck": "페테르 파울 루벤스, 1610–12년경, 프라도 미술관"},
+  "andrew":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_andreas_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "james-zebedee":{"w": 280, "h": 360, "lic": "Public domain", "file": "Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "john":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_johannes_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "philip":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_philippus.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "bartholomew":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_bartolomeus_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "thomas":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_thomas.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "matthew":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_mattheus_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "james-alphaeus":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_jakobus_mindere_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "thaddaeus":{"w": 280, "h": 360, "lic": "Public domain", "file": "Anthonis_van_Dyck,_Kunsthistorisches_Museum_Wien,_Gemäldegalerie_-_Apostel_Judas_Thaddäus_-_GG_6809_-_Kunsthistorisches_Museum.jpg", "ar": "Anthony van Dyck", "ark": "안토니 반 다이크", "c": "Anthony van Dyck, c. 1619–21, Kunsthistorisches Museum, Vienna", "ck": "안토니 반 다이크, 1619–21년경, 빈 미술사 박물관"},
+  "simon":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_simon.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "judas":{"w": 280, "h": 360, "lic": "Public domain", "file": "Brooklyn_Museum_-_Judas_Iscariot_(Judas_Iscariote)_-_James_Tissot_(cropped).jpg", "ar": "James Tissot", "ark": "제임스 티소", "c": "James Tissot, 1886–94, Brooklyn Museum", "ck": "제임스 티소, 1886–94년, 브루클린 미술관"},
+  "matthias":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostle_Matthias_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"},
+  "paul":{"w": 280, "h": 360, "lic": "Public domain", "file": "Rubens_apostel_paulus_grt.jpg", "ar": "Peter Paul Rubens", "ark": "페테르 파울 루벤스", "c": "Peter Paul Rubens, c. 1611, Museo del Prado", "ck": "페테르 파울 루벤스, 1611년경, 프라도 미술관"}
+};
 function findFig(id){
   var f = FINDS[id]; if(!f) return "";
-  var lic = CC[f.lic] ? '<a href="' + CC[f.lic] + '" target="_blank" rel="noopener noreferrer">' + esc(f.lic) + '</a>' : esc(ko() && f.lic === "Public domain" ? "퍼블릭 도메인" : f.lic);
   return '<figure class="wfig"><img src="' + ROOT + 'img/finds/' + id + '.jpg" width="' + f.w + '" height="' + f.h + '" alt="' + esc(ko() ? f.ak : f.a) + '" loading="lazy" decoding="async">' +
-    '<figcaption>' + esc(tr("photoBy")) + ' ' + esc(f.by) + ' · ' + lic + ' · <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.file).replace(/%2C/g, ",") + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>';
+    '<figcaption>' + photoCredit(f) + '</figcaption></figure>';
 }
 function srcLink(id, where){
   var u = srcUrl(id, where); if(!u) return "";
@@ -2331,8 +2408,12 @@ function renderProfile(a){
   var nS = a.stops.filter(function(s){ return !s.trad && !s.hist; }).length, nH = a.stops.filter(function(s){ return s.hist; }).length, nT = a.stops.length - nS - nH;
   var df = a.dfile, K = ko() ? a.k : null, gtk = K ? K.gtk : a.gtk;
   var after = a.def > 0 && a.id !== "judas";
-  var html = '<div><span class="pf-no" aria-hidden="true">' + (AP.indexOf(a) + 1) + '</span><div class="pf-name"><h2>' + esc(AN(a)) + (a.id.indexOf("james") === 0 ? ' <span style="font-size:.55em;letter-spacing:.06em">' + esc(AS(a)) + '</span>' : "") + '</h2><span class="greek" lang="grc">' + esc(a.greek) + '</span></div>' +
+  var pic = PORTRAITS[a.id];
+  var html = '<div><span class="pf-no" aria-hidden="true">' + (AP.indexOf(a) + 1) + '</span>' +
+    (pic ? '<figure class="pf-pic"><img src="' + ROOT + 'img/apostles/' + a.id + '.jpg" width="' + pic.w + '" height="' + pic.h + '" alt="' + esc(tr("portraitAlt", {n:apName(a), c:ko() ? pic.ark : pic.ar})) + '" decoding="async"></figure>' : '') +
+    '<div class="pf-name"><h2>' + esc(AN(a)) + (a.id.indexOf("james") === 0 ? ' <span style="font-size:.55em;letter-spacing:.06em">' + esc(AS(a)) + '</span>' : "") + '</h2><span class="greek" lang="grc">' + esc(a.greek) + '</span></div>' +
     '<p class="aka">' + esc(K ? K.aka : a.aka) + '</p><p class="tagline">' + esc(K ? K.tag : a.tag) + '</p>' +
+    (pic ? '<p class="pf-credit">' + esc(ko() ? pic.ck : pic.c) + ' · ' + photoCredit(pic) + '</p>' : '') +
     '<div class="pf-actions">' +
       (after ? '<button type="button" class="btn primary" data-jump="' + a.def + '">' + tr("after") + '</button>' : "") +
       '<button type="button" class="btn" data-jump="0">' + tr("fromStart") + '</button>' +
@@ -2445,8 +2526,28 @@ function linkedApostles(a, st){
   (st.w || []).forEach(function(id){ if(!seen[id] && BY[id] && id !== a.id){ out.push({a:BY[id], i:null}); seen[id] = 1; } });
   return out;
 }
+function photoCredit(f){
+  var lic = CC[f.lic] ? '<a href="' + CC[f.lic] + '" target="_blank" rel="noopener noreferrer">' + esc(f.lic) + '</a>' : esc(ko() ? ({"Public domain":"퍼블릭 도메인", "Attribution":"저작자 표시"}[f.lic] || f.lic) : f.lic);
+  return (f.by ? esc(tr("photoBy")) + ' ' + esc(f.by) + ' · ' : '') + lic + ' · <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.file).replace(/%2C/g, ",") + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>';
+}
+function renderPhoto(a, i){
+  var key = photoKey(a, i), f = PHOTOS[key], box = $("dPhoto");
+  if(!f){ box.hidden = true; box.removeAttribute("data-k"); return; }
+  box.hidden = false;
+  var img = $("dPhotoImg");
+  if(box.getAttribute("data-k") !== key){
+    box.setAttribute("data-k", key);
+    box.classList.remove("zoom"); void box.offsetWidth;
+    img.width = f.w; img.height = f.h;
+    img.src = ROOT + "img/places/" + (f.img || key) + ".jpg";
+  }
+  box.classList.add("zoom");
+  img.alt = ko() ? f.ak : f.a;
+  $("dPhotoCap").innerHTML = '<b>' + esc(ko() ? (f.ck || PN(key)) : (f.c || PN(key))) + '</b> · ' + photoCredit(f);
+}
 function renderDetail(){
   var a = state.ap, i = state.i, st = a.stops[i], n = a.stops.length;
+  renderPhoto(a, i);
   $("dPhase").textContent = PHN(st.ph);
   var src = $("dSrc");
   src.textContent = st.trad ? tr("tagTrad") : st.hist ? tr("tagHist") : tr("tagScr");
@@ -3028,7 +3129,7 @@ function ymRender(){
   function row(a, s){
     var i = ymAct(a, Y, s), st = a.stops[i], on = F === a.id;
     var sub = s.move ? tr("ycMove", {p:PN(s.to)}) : s.dead ? "† " + DS(a) : "";
-    return '<button type="button" class="ya apc' + (s.dead ? ' dead' : '') + (s.gone ? ' gone' : '') + '" data-ap="' + a.id + '" style="' + apColorStyle(a) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i></i><span class="ya-b"><b>' + esc(apName(a)) + '</b><span class="ya-t">' + esc(s.gone ? tr("ysGone") : T(st, "t")) + '</span>' + (sub ? '<span class="ya-s">' + esc(sub) + '</span>' : '') + '</span></button>';
+    return '<button type="button" class="ya apc' + (s.dead ? ' dead' : '') + (s.gone ? ' gone' : '') + '" data-ap="' + a.id + '" style="' + apColorStyle(a) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (PORTRAITS[a.id] ? '<i class="ya-pic"><img src="' + ROOT + 'img/apostles/' + a.id + '-s.jpg" width="64" height="64" alt="" loading="lazy" decoding="async"></i>' : '<i></i>') + '<span class="ya-b"><b>' + esc(apName(a)) + '</b><span class="ya-t">' + esc(s.gone ? tr("ysGone") : T(st, "t")) + '</span>' + (sub ? '<span class="ya-s">' + esc(sub) + '</span>' : '') + '</span></button>';
   }
   var sh = '<p class="ys-h">' + esc(tr("ysIn", {y:ymLabelYear(Y)})) + '</p><p class="ys-c">' + esc(tr("ysCount", {a:nLive, d:nDead}) + (gone.length ? tr("ysCountU", {u:gone.length}) : "")) + '</p><p class="ys-tap">' + esc(tr("ysTap")) + '</p>';
   order.slice().sort(function(p, q){ return groups[q].length - groups[p].length; }).forEach(function(key){
@@ -3515,11 +3616,11 @@ var LVT = {5:["Scripture itself records it.","성경이 직접 기록합니다."
   for(var y in k) KO.ui[y] = k[y];
 })();
 (function(){
-  var en = {doorsAria:"Where to start", photoBy:"Photo:", srcRead:"Read the text ↗", srcFind:"About the find ↗", newTab:"opens in a new tab",
+  var en = {doorsAria:"Where to start", photoBy:"Photo:", portraitAlt:"Portrait of {n} by {c}", srcRead:"Read the text ↗", srcFind:"About the find ↗", newTab:"opens in a new tab",
     shareStopBtn:"Share this milestone", shareCaseBtn:"Share this case", shareCopied:"Link copied. Paste it anywhere to share.", shareFail:"Copy this link to share it:",
     shareStop:"{n} · {t} ({d}). Walk the road of the apostles, from the Gospels to the historical witnesses.",
     shareCase:"How did {n} die? The witnesses weighed: {v} ({l}). Earliest account: {f}."};
-  var k = {photoBy:"사진:", srcRead:"원문 읽기(영어) ↗", srcFind:"발견물 자세히(영어) ↗", newTab:"새 탭에서 열림",
+  var k = {photoBy:"사진:", portraitAlt:"{c}의 작품 속 {n}", srcRead:"원문 읽기(영어) ↗", srcFind:"발견물 자세히(영어) ↗", newTab:"새 탭에서 열림",
     shareStopBtn:"이 이정표 공유", shareCaseBtn:"이 사건 파일 공유", shareCopied:"링크를 복사했습니다. 원하는 곳에 붙여 넣어 공유하세요.", shareFail:"이 링크를 복사해 공유하세요:",
     shareStop:"{n} · {t} ({d}). 복음서에서 역사적 증인들까지, 사도들이 걸어간 길을 따라가 보세요.",
     shareCase:"{n}의 마지막은 어떠했을까요? 증인들을 저울질한 결과: {v} ({l}). 가장 이른 기록: {f}."};
@@ -3606,7 +3707,7 @@ window.apostlesPageData = function(){
     return {id:a.id, name:apName(a), short:AN(a), sub:AS(a), greek:a.greek, tag:ko() ? a.k.tag : a.tag, aka:ko() ? a.k.aka : a.aka, death:DT(a),
       verdict: df ? DFv(a, "v") : null, level: df ? df.lv : null, levelName: df ? LVN(df.lv) : null, how: df ? DFv(a, "how") : null, where: df ? DFv(a, "where") : null,
       when: df ? DFv(a, "when") : null, sum: df ? DFv(a, "sum") : null, first: firstText(a), hue:a.hue,
-      stops: a.stops.map(function(st){ var p = st.p ? PL[st.p] : null; return {t:T(st, "t"), d:T(st, "d"), p: st.hist && st.ev ? PN(st.ev) : (T(st, "pn") || (p ? PN(st.p) : "")), k: st.trad ? "trad" : st.hist ? "hist" : "scr", r:(st.r || []).map(RL)}; })};
+      stops: a.stops.map(function(st, i){ var p = st.p ? PL[st.p] : null; return {pk:photoKey(a, i), t:T(st, "t"), d:T(st, "d"), p: st.hist && st.ev ? PN(st.ev) : (T(st, "pn") || (p ? PN(st.p) : "")), k: st.trad ? "trad" : st.hist ? "hist" : "scr", r:(st.r || []).map(RL)}; })};
   });
 };
 

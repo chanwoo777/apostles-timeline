@@ -761,3 +761,26 @@ svg.map{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wfig img{display:block;width:100%;max-width:520px;height:auto;border-radius:3px;border:1px solid var(--rule);background:var(--raise)}
 .wfig figcaption{margin-top:6px;font-size:12px;line-height:1.45;color:var(--ink-3)}
 .wfig figcaption a{color:inherit;text-underline-offset:2px}
+
+/* ---- Place photos, portraits (2026-12-20) ---- */
+.d-photo{margin:-18px -20px 16px;position:relative}
+.d-photo-in{position:relative;overflow:hidden;aspect-ratio:16 / 8;background:var(--raise);border-radius:12px 12px 0 0}
+:root:root .d-photo-in{border-radius:3px 3px 0 0}
+.d-photo-in::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--panel) 92%,transparent));pointer-events:none}
+.d-photo img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.d-photo.zoom img{animation:dphoto 22s cubic-bezier(.2,.6,.3,1) both}
+@keyframes dphoto{from{transform:scale(1)}to{transform:scale(1.09)}}
+.d-photo figcaption{padding:7px 20px 0;font-size:12px;line-height:1.45;color:var(--ink-3)}
+.d-photo figcaption b{font-weight:600;color:var(--ink-2)}
+.d-photo figcaption a{color:inherit;text-underline-offset:2px}
+.pf-pic{float:left;margin:2px 20px 10px 0;width:112px}
+.pf-pic img{display:block;width:112px;height:144px;object-fit:cover;object-position:50% 22%;border-radius:56px 56px 4px 4px;border:1px solid var(--gold-2);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--rule)}
+@media (max-width:520px){.pf-pic{width:84px;margin-right:14px}.pf-pic img{width:84px;height:108px;border-radius:42px 42px 3px 3px}}
+.pf-credit{clear:left;margin:8px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+.pf-credit a{color:inherit;text-underline-offset:2px}
+.ya i.ya-pic{width:30px;height:30px;margin-top:0;background:var(--ap);padding:1.5px;overflow:hidden}
+.ya i.ya-pic img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.ya:has(.ya-pic){grid-template-columns:30px minmax(0,1fr);align-items:center}
+.ya.dead .ya-pic img,.ya.gone .ya-pic img{filter:grayscale(1);opacity:.7}
+@media (prefers-reduced-motion:reduce){.d-photo.zoom img{animation:none}}
+@media print{.d-photo{display:none}}
